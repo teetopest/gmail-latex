@@ -1,0 +1,15 @@
+# Progress log
+
+## 2026-12-11
+
+- Idea recorded: an email plugin that lets the sender write LaTeX and the recipient sees rendered math.
+- Checked existing tools. MathInk (Gmail add-on, LaTeX editor in the compose sidebar), TeX for Gmail (Chrome extension), and MathRender (Python converter to images for email) exist. None appeared to cover the Gmail app plus a general pipeline, so the project continues.
+- Wrote the initial plan: constraints, architecture, phases and open questions. See [PLAN.md](PLAN.md).
+- Repo scaffolded locally. Not yet pushed to GitHub: no GitHub account is linked to this chat, so the push is blocked until it is connected.
+
+### Next steps
+
+- [ ] Connect GitHub to this chat and push the repo to github.com/teetopest
+- [ ] Verify Gmail app support for Workspace add-ons (Open question 1)
+- [ ] Choose the composer surface (Open question 2)
+- [ ] Start Phase 1: converter prototype
