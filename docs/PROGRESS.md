@@ -62,3 +62,15 @@ Checked Google's Workspace add-on docs.
 - Rendering works: headings, bold, inline math (`$a_1 + b_2$`), display math (`$$...$$`) and `_` inside math all rendered correctly. Typing updates the preview.
 - One console 404 appeared, most likely the favicon request. Not investigated further.
 - Not tested: the copy button, mobile layout, and any Google sign-in.
+
+### Step 1 and step 2 (2026-12-12)
+
+- Step 1: browser test passed (see above). No fixes were needed.
+- Step 2: the "Copy email HTML" button now converts each equation to a PNG (2x scale, white background) and writes `<img src="cid:eqN">` in the HTML. The PNGs are kept in `window.lastEmail.parts` for attaching as inline parts when sending.
+  - Method: KaTeX markup is drawn to a canvas via SVG `foreignObject`, with the KaTeX woff2 fonts embedded as data URIs so the canvas is not tainted.
+  - Tested in headless Chrome with two equations. The integral's limits were clipped at first; padding was added and the second test rendered fully.
+  - Not done: the copy button doesn't attach the PNGs yet, and the PNGs have wide white margins that could be trimmed.
+
+### Next steps (updated)
+
+- [ ] Step 3: Google sign-in and Gmail API sending. Needs a Google Cloud OAuth client from you.

@@ -68,14 +68,101 @@
     timer = setTimeout(render, 120);
   });
 
-  // Prototype export: copies the rendered HTML. Math is still KaTeX markup here.
-  // Converting equations to inline PNGs for recipients is the next step (see docs/PLAN.md).
+  // ---- Email export: equations become PNG images referenced with cid: ----
+  // Gmail blocks data: URIs in images, so each PNG is returned as a separate
+  // inline part (cid) for the sender to attach when the email is sent.
+
+  const cssLink = document.querySelector('link[href$="katex.min.css"]');
+  const KATEX_BASE = cssLink.href.slice(0, cssLink.href.lastIndexOf('/') + 1);
+
+  // Embed KaTeX fonts as data URIs so the SVG can be drawn to a canvas
+  // without tainting it. Only woff2 is kept (supported by all current browsers).
+  let katexStyleCache = null;
+  async function katexStyleText() {
+    if (katexStyleCache) return katexStyleCache;
+    let css = await (await fetch(cssLink.href)).text();
+    css = css.replace(/,url\(fonts\/[^)]+\) format\("(woff|truetype)"\)/g, '');
+    const fontUrls = [...new Set([...css.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)].map(m => m[1]))];
+    for (const rel of fontUrls) {
+      const buf = new Uint8Array(await (await fetch(KATEX_BASE + rel)).arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
+      css = css.split(`url(${rel})`).join(`url(data:font/woff2;base64,${btoa(bin)})`);
+    }
+    katexStyleCache = css;
+    return css;
+  }
+
+  // Rasterize one .katex element to a PNG data URL (2x scale, opaque white background).
+  async function katexToPng(el, css) {
+    // Extra room below and beside the box: integrals and limits overhang the
+    // element's measured height, and clipping them looks wrong in the email.
+    const pad = 4;
+    const fontPx = parseFloat(getComputedStyle(el).fontSize);
+    const w = Math.ceil(el.offsetWidth + fontPx * 0.4) + pad * 2;
+    const h = Math.ceil(el.offsetHeight + fontPx * 0.8) + pad * 2;
+    const clone = el.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
+      `<style>${css}</style>` +
+      `<foreignObject width="100%" height="100%">` +
+      `<div xmlns="http://www.w3.org/1999/xhtml" style="padding:${pad}px;background:#fff;color:#000;font-size:${getComputedStyle(el).fontSize};line-height:1;">` +
+      clone.outerHTML +
+      `</div></foreignObject></svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await img.decode();
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0, w, h);
+    return canvas.toDataURL('image/png');
+  }
+
+  // Build the email body: math replaced by <img src="cid:..."> plus the PNG parts.
+  async function buildEmail() {
+    const css = await katexStyleText();
+    const work = preview.cloneNode(true);
+    // Render each equation in the live preview so its size is measured correctly.
+    const katexEls = [...preview.querySelectorAll('.katex')];
+    const workEls = [...work.querySelectorAll('.katex')];
+    const parts = [];
+    for (let i = 0; i < katexEls.length; i++) {
+      const el = katexEls[i];
+      const latex = el.querySelector('annotation')?.textContent || '';
+      const dataUrl = await katexToPng(el, css);
+      const cid = `eq${i + 1}`;
+      parts.push({ cid, latex, dataUrl });
+      const target = workEls[i];
+      const img = document.createElement('img');
+      img.setAttribute('src', 'cid:' + cid);
+      img.setAttribute('alt', latex);
+      img.setAttribute('style', 'vertical-align:middle;');
+      target.replaceWith(img);
+    }
+    return { html: work.innerHTML, parts };
+  }
+
+  window.lastEmail = null;
   document.getElementById('copy').addEventListener('click', async () => {
+    const btn = document.getElementById('copy');
+    btn.disabled = true;
+    status.textContent = 'Converting equations...';
     try {
-      await navigator.clipboard.writeText(preview.innerHTML);
-      status.textContent = 'Copied. Note: equations are not yet converted to images for email.';
+      const email = await buildEmail();
+      window.lastEmail = email;
+      await navigator.clipboard.writeText(email.html);
+      status.textContent = `Copied HTML. ${email.parts.length} equation image(s) ready (cid:eq1…). Images are not yet attached to the copy.`;
     } catch (e) {
-      status.textContent = 'Copy failed: ' + e.message;
+      status.textContent = 'Export failed: ' + e.message;
+    } finally {
+      btn.disabled = false;
     }
   });
 
