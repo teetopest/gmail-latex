@@ -74,3 +74,12 @@ Checked Google's Workspace add-on docs.
 ### Next steps (updated)
 
 - [ ] Step 3: Google sign-in and Gmail API sending. Needs a Google Cloud OAuth client from you.
+
+### Test email review (2026-12-12)
+
+- First test email (`.eml`, opened in a dark-background viewer) showed two problems:
+  1. The inline equation was clipped. Inline `.katex` boxes report a height that ignores glyphs above and below the line. Fix: measure each equation inside an inline-block.
+  2. Images were shown at 2x size. Fix: `width` and `height` attributes in CSS pixels on each `<img>`.
+- Display equations rendered correctly after the fix, checked on a light background.
+- Open decision: each PNG has a white background, so it shows as a white box on dark-mode clients. Options are transparent PNGs (black ink, invisible on dark backgrounds in some clients) or keeping the white box.
+- Not done: trimming the extra white space on the right of each equation.

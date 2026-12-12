@@ -94,21 +94,30 @@
   }
 
   // Rasterize one .katex element to a PNG data URL (2x scale, opaque white background).
+  // Returns { dataUrl, width, height } where width/height are CSS pixels
+  // (the PNG itself is 2x for sharpness).
   async function katexToPng(el, css) {
-    // Extra room below and beside the box: integrals and limits overhang the
-    // element's measured height, and clipping them looks wrong in the email.
+    const fontSize = getComputedStyle(el).fontSize;
+    // Measure a copy wrapped in an inline-block. Inline .katex boxes report a
+    // height that ignores glyphs above and below the line, which clipped the
+    // inline equations. An inline-block takes KaTeX's own strut into account.
+    const holder = document.createElement('div');
+    holder.style.cssText = `position:absolute;left:-10000px;top:0;font-size:${fontSize};line-height:1;`;
+    holder.innerHTML = `<span style="display:inline-block">${el.outerHTML}</span>`;
+    document.body.appendChild(holder);
+    const box = holder.firstElementChild.getBoundingClientRect();
+    holder.remove();
+    // Extra room so integral limits and accents are not clipped.
     const pad = 4;
-    const fontPx = parseFloat(getComputedStyle(el).fontSize);
-    const w = Math.ceil(el.offsetWidth + fontPx * 0.4) + pad * 2;
-    const h = Math.ceil(el.offsetHeight + fontPx * 0.8) + pad * 2;
-    const clone = el.cloneNode(true);
-    clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    const fontPx = parseFloat(fontSize);
+    const w = Math.ceil(box.width + fontPx * 0.4) + pad * 2;
+    const h = Math.ceil(box.height + fontPx * 0.4) + pad * 2;
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
       `<style>${css}</style>` +
       `<foreignObject width="100%" height="100%">` +
-      `<div xmlns="http://www.w3.org/1999/xhtml" style="padding:${pad}px;background:#fff;color:#000;font-size:${getComputedStyle(el).fontSize};line-height:1;">` +
-      clone.outerHTML +
+      `<div xmlns="http://www.w3.org/1999/xhtml" style="padding:${pad}px;background:#fff;color:#000;font-size:${fontSize};line-height:1;">` +
+      `<span style="display:inline-block">${el.outerHTML}</span>` +
       `</div></foreignObject></svg>`;
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -122,7 +131,7 @@
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.scale(scale, scale);
     ctx.drawImage(img, 0, 0, w, h);
-    return canvas.toDataURL('image/png');
+    return { dataUrl: canvas.toDataURL('image/png'), width: w, height: h };
   }
 
   // Build the email body: math replaced by <img src="cid:..."> plus the PNG parts.
@@ -136,13 +145,16 @@
     for (let i = 0; i < katexEls.length; i++) {
       const el = katexEls[i];
       const latex = el.querySelector('annotation')?.textContent || '';
-      const dataUrl = await katexToPng(el, css);
+      const { dataUrl, width, height } = await katexToPng(el, css);
       const cid = `eq${i + 1}`;
-      parts.push({ cid, latex, dataUrl });
+      parts.push({ cid, latex, dataUrl, width, height });
       const target = workEls[i];
       const img = document.createElement('img');
       img.setAttribute('src', 'cid:' + cid);
       img.setAttribute('alt', latex);
+      // Declare the display size in CSS pixels so clients don't show the 2x PNG at double size.
+      img.setAttribute('width', String(width));
+      img.setAttribute('height', String(height));
       img.setAttribute('style', 'vertical-align:middle;');
       target.replaceWith(img);
     }
