@@ -30,3 +30,15 @@ Checked Google's Workspace add-on docs.
 - [ ] Test a minimal compose-trigger add-on on Android Gmail (Apps Script deployment, Workspace account)
 - [ ] Decide the mobile approach based on the test result
 - [ ] Start Phase 1: converter prototype
+
+## 2026-12-12: Sender experience requirement
+
+- Requirement recorded: the sender writes markdown with LaTeX and sees it compiled while editing (Jupyter-style). The recipient receives the compiled version.
+- Effect on design: the composer must be a web page with a live KaTeX preview, not a Workspace add-on card. The page can also run in a phone browser, which avoids the Gmail app limitation for composing. See PLAN.md section 6.
+- Open: standalone web app vs. local app.
+
+### Next steps (updated)
+
+- [ ] Decide the composer form: standalone web app or local app
+- [ ] Prototype the live KaTeX editor (source + preview)
+- [ ] Prototype the email conversion: preview to inline PNGs and plain-text part

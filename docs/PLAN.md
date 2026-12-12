@@ -46,3 +46,12 @@
 - Rich text editing beyond Markdown-like input.
 - Receiving and re-rendering math in incoming mail.
 - Support for Outlook (the design should not block it later).
+
+## 6. Sender experience (requirement, added 2026-12-12)
+
+The sender writes in a Jupyter-style markdown editor: LaTeX in the source, compiled output visible while typing. The recipient gets the compiled version.
+
+- **Editor:** split view or per-block toggle. Source on one side, live preview on the other, using KaTeX for math. Math in the preview updates as the sender types.
+- **Send:** the preview HTML is converted to an email: each equation rasterized to a PNG (or sent as an inline image), with the LaTeX kept as alt text and in a plain-text part.
+- **Consequence for the design:** a Workspace add-on card cannot host a live preview, because add-ons are card-based and cannot run custom HTML (see PROGRESS.md). The composer therefore needs to be a web page. It can be opened on desktop or in a phone browser, and it sends through the Gmail API. This also gives a route around the mobile Gmail app limitation.
+- **Open:** whether the composer is a standalone web app (Google sign-in, `gmail.send` scope) or runs as a local app on the sender's machine.
