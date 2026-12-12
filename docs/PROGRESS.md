@@ -42,3 +42,16 @@ Checked Google's Workspace add-on docs.
 - [ ] Decide the composer form: standalone web app or local app
 - [ ] Prototype the live KaTeX editor (source + preview)
 - [ ] Prototype the email conversion: preview to inline PNGs and plain-text part
+
+## 2026-12-12: Web composer prototype (easy option first)
+
+- Chose the standalone web app as the first step. It works from a phone browser and needs no install.
+- Added `web/index.html`: a markdown editor with a live preview. Markdown is rendered with marked, and math is rendered with KaTeX. Math is shielded from markdown parsing so `_` and `*` inside equations are left alone.
+- Not done yet: Google sign-in, sending via the Gmail API, and converting equations to PNG for recipients. The "Copy email HTML" button currently copies KaTeX markup, which email clients won't render.
+- Not yet tested in a browser. Open `web/index.html` to try it.
+
+### Next steps (updated)
+
+- [ ] Test `web/index.html` in a browser and fix anything that breaks
+- [ ] Convert equations to inline PNGs for the email export
+- [ ] Add Google sign-in and Gmail API send (needs a Google Cloud OAuth client from you)
