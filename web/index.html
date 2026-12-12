@@ -223,30 +223,33 @@
     return { dataUrl: canvas.toDataURL('image/png'), width: w, height: h };
   }
 
-  // Build the email body from the full source: math replaced by <img src="cid:..."> plus the PNG parts.
+  // KaTeX's layout rules without its @font-face blocks. Email clients drop web fonts,
+  // so the math is laid out with KaTeX's CSS and the recipient's fallback fonts.
+  async function katexLayoutCss() {
+    const css = await katexStyleText();
+    return css.replace(/@font-face\s*\{[^}]*\}/g, '');
+  }
+
+  // Build the email: the math is KaTeX's own HTML (text, not images), and each
+  // equation is also returned as a PNG to attach. Gmail can't run KaTeX, so the
+  // recipient sees KaTeX's layout with fallback fonts, which may differ slightly.
   async function buildEmail() {
     const css = await katexStyleText();
     renderInto(exportRender, sourceText());
-    const work = exportRender.cloneNode(true);
     const katexEls = [...exportRender.querySelectorAll('.katex')];
-    const workEls = [...work.querySelectorAll('.katex')];
     const parts = [];
     for (let i = 0; i < katexEls.length; i++) {
       const el = katexEls[i];
       const latex = el.querySelector('annotation')?.textContent || '';
       const { dataUrl, width, height } = await katexToPng(el, css);
-      const cid = `eq${i + 1}`;
-      parts.push({ cid, latex, dataUrl, width, height });
-      const img = document.createElement('img');
-      img.setAttribute('src', 'cid:' + cid);
-      img.setAttribute('alt', latex);
-      // Declare the display size in CSS pixels so clients don't show the 2x PNG at double size.
-      img.setAttribute('width', String(width));
-      img.setAttribute('height', String(height));
-      img.setAttribute('style', 'vertical-align:middle;');
-      workEls[i].replaceWith(img);
+      parts.push({ cid: `eq${i + 1}`, latex, dataUrl, width, height });
     }
-    return { html: work.innerHTML, parts, source: sourceText() };
+    const layout = await katexLayoutCss();
+    return {
+      html: `<style>${layout}</style>` + exportRender.innerHTML,
+      parts,
+      source: sourceText(),
+    };
   }
 
   window.lastEmail = null;
@@ -258,7 +261,7 @@
       const email = await buildEmail();
       window.lastEmail = email;
       await navigator.clipboard.writeText(email.html);
-      status.textContent = `Copied HTML. ${email.parts.length} equation image(s) ready (cid:eq1…). Images are not yet attached to the copy.`;
+      status.textContent = `Copied HTML with text math. ${email.parts.length} equation image(s) ready to attach (not yet attached).`;
     } catch (e) {
       status.textContent = 'Export failed: ' + e.message;
     } finally {

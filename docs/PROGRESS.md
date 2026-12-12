@@ -91,3 +91,11 @@ Checked Google's Workspace add-on docs.
 - The email export renders the full source in a hidden element, so it is not affected by a block being edited.
 - Tested in headless Chrome: 5 blocks rendered, one block edited and re-rendered, export produced 5 equation images with no errors.
 - Not done: live rendering of the line being typed (Typora-style). The block shows source while it is being edited, as in Jupyter.
+
+### Text math in the email body (2026-12-12)
+
+- Decision (user): equations are KaTeX's own HTML in the email body, with the rendered PNGs attached as ordinary files.
+- Gmail can't run KaTeX and drops web fonts, so the body uses KaTeX's layout CSS (with `@font-face` removed) and the recipient's fallback fonts. The look is close to the composer but not identical.
+- Tested: the body has no `<img>` or `cid:` references, and it has 3 KaTeX blocks. A render with no web fonts looks like readable text math.
+- Not tested: how Gmail itself handles the `<style>` block and the KaTeX layout. This needs a real test in Gmail.
+- Not done: attaching the PNGs in the sending step (it comes with Gmail sending).
