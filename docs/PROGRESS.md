@@ -55,3 +55,10 @@ Checked Google's Workspace add-on docs.
 - [ ] Test `web/index.html` in a browser and fix anything that breaks
 - [ ] Convert equations to inline PNGs for the email export
 - [ ] Add Google sign-in and Gmail API send (needs a Google Cloud OAuth client from you)
+
+### Browser test (2026-12-12)
+
+- Ran `web/index.html` in headless Chrome with a local copy of KaTeX and marked. The CDN is blocked in this workspace, so the test used npm packages with the same versions.
+- Rendering works: headings, bold, inline math (`$a_1 + b_2$`), display math (`$$...$$`) and `_` inside math all rendered correctly. Typing updates the preview.
+- One console 404 appeared, most likely the favicon request. Not investigated further.
+- Not tested: the copy button, mobile layout, and any Google sign-in.
