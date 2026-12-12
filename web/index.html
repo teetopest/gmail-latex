@@ -6,37 +6,51 @@
 <title>gmail-latex composer (prototype)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; color: #202124; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: #202124; background: #fff; }
   header { padding: 10px 16px; border-bottom: 1px solid #dadce0; font-weight: 600; }
-  .panes { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 90px); }
-  @media (max-width: 700px) { .panes { grid-template-columns: 1fr; height: auto; } }
-  textarea { width: 100%; height: 100%; box-sizing: border-box; border: 0; padding: 16px;
-             font: 15px/1.5 ui-monospace, Menlo, monospace; resize: none; outline: none; }
-  #preview { padding: 16px; overflow: auto; border-left: 1px solid #dadce0; line-height: 1.6; }
-  footer { padding: 10px 16px; border-top: 1px solid #dadce0; display: flex; gap: 12px; align-items: center; }
+  #doc { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; line-height: 1.6; font-size: 16px; }
+
+  /* Each block is rendered by default, like a Jupyter markdown cell. Click to edit its source. */
+  .block { padding: 6px 10px; margin: 0 -10px; border-radius: 4px; cursor: text; min-height: 1.6em; }
+  .block:hover { background: #f6f8fa; }
+  .block.empty { color: #9aa0a6; font-style: italic; }
+  .block.editing { background: #fff; box-shadow: inset 3px 0 0 #1a73e8; cursor: auto; }
+  .block textarea { width: 100%; box-sizing: border-box; border: 0; padding: 0; background: transparent;
+                    font: 15px/1.5 ui-monospace, Menlo, monospace; resize: none; outline: none; overflow: hidden; }
+  .block p:first-child, .block h1:first-child, .block h2:first-child, .block h3:first-child { margin-top: 0; }
+  .add { color: #1a73e8; padding: 8px 10px; margin: 0 -10px; cursor: pointer; border-radius: 4px; }
+  .add:hover { background: #f6f8fa; }
+
+  footer { padding: 10px 16px; border-top: 1px solid #dadce0; display: flex; gap: 12px; align-items: center; position: sticky; bottom: 0; background: #fff; }
   button { padding: 8px 14px; border: 1px solid #1a73e8; background: #1a73e8; color: #fff; border-radius: 4px; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
   #status { color: #5f6368; font-size: 13px; }
+
+  /* Hidden renderer used only to build the email (never shown). */
+  #export-render { position: absolute; left: -10000px; top: 0; width: 640px; font-size: 16px; line-height: 1.6; }
 </style>
 </head>
 <body>
 <header>gmail-latex composer (prototype)</header>
-<div class="panes">
-  <textarea id="src" spellcheck="false" placeholder="Write markdown with LaTeX. Inline: $E = mc^2$. Display: $$\int_0^1 x^2\,dx = \tfrac13$$"></textarea>
-  <div id="preview" aria-label="Live preview"></div>
-</div>
+<main id="doc" aria-label="Email editor"></main>
+<div id="export-render" aria-hidden="true"></div>
 <footer>
   <button id="copy">Copy email HTML</button>
-  <span id="status">Editing. Preview updates as you type.</span>
+  <span id="status">Click a block to edit. Esc or Shift+Enter to finish.</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
-  const src = document.getElementById('src');
-  const preview = document.getElementById('preview');
+  const docEl = document.getElementById('doc');
+  const exportRender = document.getElementById('export-render');
   const status = document.getElementById('status');
+
+  const MATH_DELIMITERS = [
+    { left: '$$', right: '$$', display: true },
+    { left: '$', right: '$', display: false },
+  ];
 
   // Protect math from markdown parsing: replace $...$ and $$...$$ with placeholders,
   // render markdown, then restore the math text so KaTeX can typeset it.
@@ -51,22 +65,98 @@
     return html;
   }
 
-  function render() {
-    preview.innerHTML = markdownWithMath(src.value);
-    renderMathInElement(preview, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false },
-      ],
-      throwOnError: false,
-    });
+  function renderInto(container, text) {
+    container.innerHTML = markdownWithMath(text);
+    renderMathInElement(container, { delimiters: MATH_DELIMITERS, throwOnError: false });
   }
 
-  let timer;
-  src.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(render, 120);
-  });
+  // ---- Document model: a list of blocks, separated by blank lines (outside $$ ... $$) ----
+  function splitBlocks(text) {
+    const out = [];
+    let cur = [];
+    let inDisplay = false;
+    for (const line of text.split('\n')) {
+      if ((line.match(/\$\$/g) || []).length % 2 === 1) inDisplay = !inDisplay;
+      if (!inDisplay && line.trim() === '') {
+        if (cur.length) { out.push(cur.join('\n')); cur = []; }
+      } else {
+        cur.push(line);
+      }
+    }
+    if (cur.length) out.push(cur.join('\n'));
+    return out;
+  }
+
+  let blocks = [];
+
+  function sourceText() {
+    return blocks.filter(b => b.trim() !== '').join('\n\n') + '\n';
+  }
+
+  function paintBlock(div, text) {
+    div.classList.toggle('empty', text.trim() === '');
+    if (text.trim() === '') {
+      div.textContent = 'Click to write…';
+    } else {
+      renderInto(div, text);
+    }
+  }
+
+  function makeBlockEl(i) {
+    const div = document.createElement('div');
+    div.className = 'block';
+    paintBlock(div, blocks[i]);
+    div.addEventListener('click', () => startEdit(i, div));
+    return div;
+  }
+
+  function startEdit(i, div) {
+    if (div.classList.contains('editing')) return;
+    div.classList.add('editing');
+    div.innerHTML = '';
+    const ta = document.createElement('textarea');
+    ta.value = blocks[i];
+    div.appendChild(ta);
+    const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    ta.addEventListener('input', fit);
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || (e.key === 'Enter' && e.shiftKey)) {
+        e.preventDefault();
+        finish();
+      }
+    });
+    ta.addEventListener('blur', finish);
+    let done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      blocks[i] = ta.value;
+      div.classList.remove('editing');
+      paintBlock(div, blocks[i]);
+    }
+    fit();
+    ta.focus();
+  }
+
+  function renderDoc() {
+    docEl.innerHTML = '';
+    blocks.forEach((_, i) => docEl.appendChild(makeBlockEl(i)));
+    const add = document.createElement('div');
+    add.className = 'add';
+    add.textContent = '+ Add block';
+    add.addEventListener('click', () => {
+      blocks.push('');
+      const i = blocks.length - 1;
+      const div = makeBlockEl(i);
+      docEl.insertBefore(div, add);
+      startEdit(i, div);
+    });
+    docEl.appendChild(add);
+  }
+
+  // Test hooks: set or read the whole document as markdown.
+  window.setSource = (text) => { blocks = splitBlocks(text); renderDoc(); };
+  window.getSource = () => sourceText();
 
   // ---- Email export: equations become PNG images referenced with cid: ----
   // Gmail blocks data: URIs in images, so each PNG is returned as a separate
@@ -93,7 +183,6 @@
     return css;
   }
 
-  // Rasterize one .katex element to a PNG data URL (2x scale, opaque white background).
   // Returns { dataUrl, width, height } where width/height are CSS pixels
   // (the PNG itself is 2x for sharpness).
   async function katexToPng(el, css) {
@@ -134,12 +223,12 @@
     return { dataUrl: canvas.toDataURL('image/png'), width: w, height: h };
   }
 
-  // Build the email body: math replaced by <img src="cid:..."> plus the PNG parts.
+  // Build the email body from the full source: math replaced by <img src="cid:..."> plus the PNG parts.
   async function buildEmail() {
     const css = await katexStyleText();
-    const work = preview.cloneNode(true);
-    // Render each equation in the live preview so its size is measured correctly.
-    const katexEls = [...preview.querySelectorAll('.katex')];
+    renderInto(exportRender, sourceText());
+    const work = exportRender.cloneNode(true);
+    const katexEls = [...exportRender.querySelectorAll('.katex')];
     const workEls = [...work.querySelectorAll('.katex')];
     const parts = [];
     for (let i = 0; i < katexEls.length; i++) {
@@ -148,7 +237,6 @@
       const { dataUrl, width, height } = await katexToPng(el, css);
       const cid = `eq${i + 1}`;
       parts.push({ cid, latex, dataUrl, width, height });
-      const target = workEls[i];
       const img = document.createElement('img');
       img.setAttribute('src', 'cid:' + cid);
       img.setAttribute('alt', latex);
@@ -156,9 +244,9 @@
       img.setAttribute('width', String(width));
       img.setAttribute('height', String(height));
       img.setAttribute('style', 'vertical-align:middle;');
-      target.replaceWith(img);
+      workEls[i].replaceWith(img);
     }
-    return { html: work.innerHTML, parts };
+    return { html: work.innerHTML, parts, source: sourceText() };
   }
 
   window.lastEmail = null;
@@ -178,8 +266,7 @@
     }
   });
 
-  src.value = '# Test\n\nEnergy: $E = mc^2$.\n\n$$\\int_0^1 x^2\\,dx = \\tfrac{1}{3}$$';
-  render();
+  window.setSource('# Test\n\nEnergy: $E = mc^2$.\n\n$$\\int_0^1 x^2\\,dx = \\tfrac{1}{3}$$');
 </script>
 </body>
 </html>

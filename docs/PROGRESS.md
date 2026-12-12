@@ -83,3 +83,11 @@ Checked Google's Workspace add-on docs.
 - Display equations rendered correctly after the fix, checked on a light background.
 - Open decision: each PNG has a white background, so it shows as a white box on dark-mode clients. Options are transparent PNGs (black ink, invisible on dark backgrounds in some clients) or keeping the white box.
 - Not done: trimming the extra white space on the right of each equation.
+
+### Composer redesign: Jupyter-style blocks (2026-12-12)
+
+- Replaced the side-by-side source and preview with a single document of rendered blocks, like Jupyter markdown cells. Blocks are separated by blank lines outside `$$` ... `$$`.
+- Click a block to edit its source. Esc or Shift+Enter finishes the edit and renders the block again. Clicking "+ Add block" adds a new block.
+- The email export renders the full source in a hidden element, so it is not affected by a block being edited.
+- Tested in headless Chrome: 5 blocks rendered, one block edited and re-rendered, export produced 5 equation images with no errors.
+- Not done: live rendering of the line being typed (Typora-style). The block shows source while it is being edited, as in Jupyter.
