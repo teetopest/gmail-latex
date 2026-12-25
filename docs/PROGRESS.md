@@ -139,3 +139,9 @@ Checked Google's Workspace add-on docs.
 
 - User test with 0.1.2: with plain text on, the warning shows and inserting is blocked; with it off, neither happens. The `ishtml` check is correct, so the note above saying it does not work was wrong. The earlier miss was either an old version still loaded or plain text turned on after inserting.
 - Version 0.1.3: removed the temporary "Copy mode info" button, and added a warning in the draft when plain text is turned on after the math is inserted. The new warning is tested on the stand-in page only.
+
+### Gmail phone app test: passed (2026-12-25)
+
+- A message with display math arrived in the Gmail app on an iPhone in dark mode. Italics, the superscript, centering and light-on-dark color were all correct.
+- Not yet seen on a phone: fractions, sums, integrals and matrices.
+- Cosmetic: italic `f` touches the bracket after it, as in `f(x)`.
