@@ -1,4 +1,4 @@
-# MailTeX
+# PostTeX
 
 A Chrome extension for Gmail™. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
 
@@ -41,6 +41,6 @@ Test: `python3 tests/test_extension.py` (needs Playwright with Chromium).
 
 [MIT](LICENSE), copyright 2026 Ibrahim Toheeb. Bundled libraries keep their own licenses, in `extension/vendor`: KaTeX and marked.
 
-Privacy: MailTeX collects nothing. See [PRIVACY.md](PRIVACY.md).
+Privacy: PostTeX collects nothing. See [PRIVACY.md](PRIVACY.md).
 
-MailTeX is an independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.
+PostTeX is an independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.

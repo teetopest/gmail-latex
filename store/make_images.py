@@ -3,6 +3,7 @@ import asyncio, pathlib, tempfile
 from playwright.async_api import async_playwright
 R = pathlib.Path(__file__).resolve().parent.parent
 SVG = (R/"store/icon.svg").read_text()
+SMALL = (R/"store/icon-small.svg").read_text()   # bigger seal, less detail
 SRC = r"""Hi Ada,
 
 The **Gaussian integral** you asked about is
@@ -27,7 +28,7 @@ async def main():
         for s in (16,32,48,128):
             art = s*0.75 if s==128 else s
             await q.set_viewport_size({"width":s,"height":s})
-            await q.set_content(f'<body style="margin:0;display:grid;place-items:center;height:{s}px;background:transparent"><div style="width:{art}px;height:{art}px">{SVG}</div>')
+            await q.set_content(f'<body style="margin:0;display:grid;place-items:center;height:{s}px;background:transparent"><div style="width:{art}px;height:{art}px">{SVG if s > 32 else SMALL}</div>')
             await q.screenshot(path=ext/f"icons/icon{s}.png", omit_background=True)
         async def draft(r): await r.fulfill(content_type="text/html; charset=utf-8", body=DRAFT)
         await c.route("https://mail.google.com/**", draft)
@@ -40,7 +41,7 @@ async def main():
         await q.set_content(f'<body style="margin:0;width:1280px;height:800px;box-sizing:border-box;padding:56px 70px;background:#dfe9e6;color:#0f3d38"><h1 style="font:700 44px/1.15 Arial;margin:0 0 10px">Sent as real text, not pictures</h1><p style="font:21px/1.4 Arial;margin:0 0 38px">Stays sharp, follows dark mode, and recipients need nothing installed.</p><div style="display:flex;gap:36px;align-items:flex-start">{card(610,"#fff","#222")}{card(494,"#141616","#eee")}</div>')
         await q.screenshot(path=R/"store/screenshot-2-received.png")
         await q.set_viewport_size({"width":440,"height":280})
-        await q.set_content(f'<body style="margin:0;width:440px;height:280px;background:#dfe9e6;color:#0f3d38;display:flex;align-items:center;justify-content:center;gap:24px"><div style="width:112px;height:112px">{SVG}</div><div><div style="font:700 42px Arial">MailTeX</div><div style="font:18px/1.35 Arial;margin-top:4px">LaTeX math<br>in your email</div></div>')
+        await q.set_content(f'<body style="margin:0;width:440px;height:280px;background:#dfe9e6;color:#0f3d38;display:flex;align-items:center;justify-content:center;gap:24px"><div style="width:112px;height:112px">{SVG}</div><div><div style="font:700 42px Arial">PostTeX</div><div style="font:18px/1.35 Arial;margin-top:4px">LaTeX math<br>in your email</div></div>')
         await q.screenshot(path=R/"store/promo-440x280.png")
         await q.set_viewport_size({"width":520,"height":300})
         import base64

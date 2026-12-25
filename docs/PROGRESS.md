@@ -163,3 +163,8 @@ Checked Google's Workspace add-on docs.
 - Name: MailTeX, chosen by the user. Google does not allow its trademarks as extension names, so gmail-latex could not be used. Note: an Outlook add-in on GitHub (3underscoreN/MailTex) already uses this name.
 - Added icons, store images (built by `store/make_images.py`), privacy policy, and listing text in `docs/STORE_LISTING.md`.
 - Decision still open: keep the name given the existing add-in.
+
+### Renamed PostTeX, new icon (2026-12-25)
+
+- Final name: PostTeX, chosen by the user to avoid the existing MailTeX Outlook add-in. Web searches found no email tool or Chrome extension with this name. No trademark search was done.
+- New icon: an envelope closed with a wax seal stamped ∑.
