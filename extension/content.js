@@ -50,23 +50,31 @@
     return false;
   }
 
-  // Describes the compose window so plain text detection can be fixed against real Gmail.
-  // Structure only: no addresses, subject or message text, and nothing leaves the clipboard.
-  function modeInfo(body) {
-    let form = body;
-    const bar = toolbarFor(body);
-    while (form.parentElement && form.parentElement !== document.body && !(bar && form.contains(bar))) form = form.parentElement;
-    const flag = (v) => (/^(0|1|true|false|)$/.test(v || '') ? JSON.stringify(v || '') : '(hidden)');
-    const attrs = [...body.attributes].filter((a) => /^(class|contenteditable|g_editable|role|aria-multiline|spellcheck|style)$/.test(a.name)).map((a) => `${a.name}=${a.value}`);
-    return [
-      `gmail-latex ${chrome.runtime.getManifest().version}`,
-      `detected: ${isPlainText(body) ? 'plain' : 'not plain'}`,
-      `body: ${attrs.join(' | ')}`,
-      `parents: ${[1, 2, 3, 4].reduce((l) => { const p = l.n && l.n.parentElement; if (p) { l.out.push(p.className || '-'); l.n = p; } return l; }, { n: body, out: [] }).out.join(' > ')}`,
-      `fields: ${[...form.querySelectorAll('input[type=hidden][name], textarea[name]')].map((i) => `${i.name}=${flag(i.value)}`).join(', ') || 'none'}`,
-      `toolbar: ${bar ? [...bar.querySelectorAll('[role=button]')].map((b) => `${b.getAttribute('command') || b.className.split(' ')[0]}:${b.getAttribute('aria-disabled') || '-'}:${b.offsetParent ? 'shown' : 'hidden'}`).join(', ') : 'none'}`,
-    ].join('\n');
+  // Plain text can also be switched on after the math is in the draft, so watch those drafts.
+  const FLATTENED = 'Plain text mode removed the math formatting. Delete the leftover math, then click ∑ LaTeX to insert it again.';
+  const TURNED_ON = 'Plain text mode is on, so the math will be lost when sent. Untick "Plain text mode" in the ⋮ menu.';
+  function watchDrafts() {
+    for (const body of document.querySelectorAll(BODY)) {
+      const s = state(body);
+      if (!s.inserted) continue;
+      const plain = isPlainText(body);
+      if (plain) s.wasPlain = true;
+      const intact = s.block && body.contains(s.block) && s.block.querySelector('[style]');
+      const message = plain ? TURNED_ON : s.wasPlain && !intact && body.innerText.trim() ? FLATTENED : '';
+      if (!plain && !message) s.wasPlain = false;
+      if (!message) {
+        if (s.notice) { s.notice.remove(); s.notice = null; }
+      } else {
+        if (!s.notice || !s.notice.isConnected) {
+          s.notice = el('div', 'gl-notice');
+          s.notice.setAttribute('role', 'alert');
+          body.parentElement.insertBefore(s.notice, body);   // beside the message, never inside it
+        }
+        if (s.notice.textContent !== message) s.notice.textContent = message;
+      }
+    }
   }
+  setInterval(watchDrafts, 700);
 
   function addButtons() {
     for (const body of document.querySelectorAll(BODY)) {
@@ -102,6 +110,8 @@
       body.insertBefore(block, body.firstChild);
     }
     s.block = block;
+    s.inserted = true;
+    s.wasPlain = false;
     if (!block.nextSibling) {                      // somewhere to keep typing after the math
       const after = el('div');
       after.appendChild(el('br'));
@@ -148,13 +158,7 @@
     const ok = el('button', 'gl-btn gl-primary', editing ? 'Update email' : 'Insert into email');
     cancel.type = ok.type = 'button';
     panes.append(src, view);
-    const info = el('button', 'gl-btn', 'Copy mode info');
-    info.type = 'button';
-    info.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(modeInfo(body)); info.textContent = 'Copied'; }
-      catch (e) { info.textContent = 'Copy failed'; }
-    });
-    foot.append(status, info, cancel, ok);
+    foot.append(status, cancel, ok);
     panel.append(head, panes, foot);
 
     let html = '';
@@ -166,7 +170,7 @@
       const plain = isPlainText(body);
       ok.disabled = plain || !src.value.trim() || r.errors.length > 0;
       status.classList.toggle('gl-bad', plain || r.errors.length > 0);
-      status.textContent = plain ? PLAIN : r.errors.length ? r.errors[0] : 'The recipient sees the right side, unless Gmail\'s plain text mode is on (⋮ menu).';
+      status.textContent = plain ? PLAIN : r.errors.length ? r.errors[0] : 'The right side is what the recipient sees.';
     };
     const done = () => { render(); if (ok.disabled) return; insert(body, html); close(); };
     src.addEventListener('input', render);

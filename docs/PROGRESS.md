@@ -134,3 +134,8 @@ Checked Google's Workspace add-on docs.
 - User test: with plain text mode on, no warning appeared. The `ishtml` check passed only because the stand-in page was built with that field.
 - Version 0.1.2: always reminds the sender about plain text mode, shows its version number, and adds a temporary "Copy mode info" button that reports the compose window's structure (no addresses, subject or message text). Detection will be rewritten from that report, and the button then removed.
 - Slightly wider gap before `=` after an italic letter.
+
+### Plain text warning confirmed on live Gmail (2026-12-25)
+
+- User test with 0.1.2: with plain text on, the warning shows and inserting is blocked; with it off, neither happens. The `ishtml` check is correct, so the note above saying it does not work was wrong. The earlier miss was either an old version still loaded or plain text turned on after inserting.
+- Version 0.1.3: removed the temporary "Copy mode info" button, and added a warning in the draft when plain text is turned on after the math is inserted. The new warning is tested on the stand-in page only.
