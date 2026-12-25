@@ -2,7 +2,7 @@
 
 A Chrome extension for Gmail™. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
 
-**Status:** version 1.0.0, not yet in the Chrome Web Store. Sending confirmed from Gmail on the web; receiving confirmed on the web and in the Gmail phone app. Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** version 1.0.0, submitted to the Chrome Web Store and awaiting review. Sending confirmed from Gmail on the web; receiving confirmed on the web and in the Gmail phone app. Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Install
 

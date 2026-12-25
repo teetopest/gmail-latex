@@ -168,3 +168,8 @@ Checked Google's Workspace add-on docs.
 
 - Final name: PostTeX, chosen by the user to avoid the existing MailTeX Outlook add-in. Web searches found no email tool or Chrome extension with this name. No trademark search was done.
 - New icon: an envelope closed with a wax seal stamped ∑.
+
+### Submitted to the Chrome Web Store (2026-12-25)
+
+- PostTeX 1.0.0 submitted by the user for Google's review, as a free, public, non-trader listing.
+- Next: wait for the result, then add the store link to the README and announce it.
