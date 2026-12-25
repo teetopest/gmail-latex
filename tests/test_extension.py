@@ -110,7 +110,7 @@ async def main():
         await page.evaluate("document.querySelector('[name=ishtml]').value='0'")
         await page.click(".gl-open")
         check("plain text draft: insert is blocked with a reason", await page.locator(".gl-primary").is_disabled() and "Plain text mode" in await page.locator(".gl-bad").inner_text())
-        await page.click("text=Close")
+        await page.get_by_role("button", name="Close", exact=True).click()
         await page.evaluate("document.querySelector('[name=ishtml]').value='1'")
 
         await page.click(".gl-open")
