@@ -157,3 +157,9 @@ Checked Google's Workspace add-on docs.
 
 - Version 0.1.4 checked on a phone by the user: the look is approved.
 - License: MIT, copyright Ibrahim Toheeb.
+
+### Version 1.0.0: renamed MailTeX, ready to submit (2026-12-25)
+
+- Name: MailTeX, chosen by the user. Google does not allow its trademarks as extension names, so gmail-latex could not be used. Note: an Outlook add-in on GitHub (3underscoreN/MailTex) already uses this name.
+- Added icons, store images (built by `store/make_images.py`), privacy policy, and listing text in `docs/STORE_LISTING.md`.
+- Decision still open: keep the name given the existing add-in.

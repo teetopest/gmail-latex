@@ -142,7 +142,7 @@
     panel = el('div', 'gl-panel');
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'LaTeX editor');
-    const head = el('div', 'gl-head', 'Write with LaTeX');
+    const head = el('div', 'gl-head', 'MailTeX');
     head.appendChild(el('span', 'gl-version', `v${chrome.runtime.getManifest().version}`));
     const panes = el('div', 'gl-panes');
     const src = el('textarea', 'gl-src');

@@ -1,13 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "gmail-latex",
-  "version": "0.1.4",
-  "description": "Write LaTeX in Gmail, see it rendered as you type, and send it as readable text math.",
+  "name": "MailTeX: LaTeX math for Gmail™",
+  "short_name": "MailTeX",
+  "version": "1.0.0",
+  "description": "Write LaTeX in Gmail and see it rendered as you type. Equations are sent as real text, so recipients need nothing installed.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "content_scripts": [
     {
-      "matches": ["https://mail.google.com/*"],
-      "js": ["vendor/katex.min.js", "vendor/marked.min.js", "render.js", "content.js"],
-      "css": ["content.css"],
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "vendor/katex.min.js",
+        "vendor/marked.min.js",
+        "render.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_idle"
     }
   ]
