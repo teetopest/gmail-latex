@@ -128,3 +128,9 @@ Checked Google's Workspace add-on docs.
 - This confirms plain text mode caused the flat text in the first test.
 - Cosmetic: the gap before `=` looks tighter than the gap after it.
 - Still to check: the Gmail app on a phone, other mail apps, and whether the plain text warning triggers on live Gmail.
+
+### Plain text warning does not work on live Gmail (2026-12-25)
+
+- User test: with plain text mode on, no warning appeared. The `ishtml` check passed only because the stand-in page was built with that field.
+- Version 0.1.2: always reminds the sender about plain text mode, shows its version number, and adds a temporary "Copy mode info" button that reports the compose window's structure (no addresses, subject or message text). Detection will be rewritten from that report, and the button then removed.
+- Slightly wider gap before `=` after an italic letter.

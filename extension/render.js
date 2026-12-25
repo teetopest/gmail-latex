@@ -89,7 +89,8 @@
       if (pendingFn && b.kind !== 'open' && b.kind !== 'rel' && b.kind !== 'bin') out += THIN;
       pendingFn = false;
       let kind = b.kind;
-      if (kind === 'rel' && prev && hasNext) out += (ctx.script || prev === 'rel' ? '' : NB) + html + (ctx.script ? '' : ' ');
+      if (kind === 'rel' && prev && hasNext) // Italic letters lean into the space after them, so give them a hair more.
+        out += (ctx.script || prev === 'rel' ? '' : (/font-style:italic">[^<]*<\/span>$/.test(out) ? '\u200a' : '') + NB) + html + (ctx.script ? '' : ' ');
       else if (kind === 'bin' && operand && hasNext) out += ctx.script ? html : MED + html + MED;
       else if (kind === 'bin') { out += html; kind = 'open'; }   // unary sign: no space after it
       else if (kind === 'punct') out += html + (hasNext ? (ctx.script ? '' : ' ') : '');

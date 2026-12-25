@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "gmail-latex",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Write LaTeX in Gmail, see it rendered as you type, and send it as readable text math.",
   "content_scripts": [
     {

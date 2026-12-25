@@ -50,6 +50,24 @@
     return false;
   }
 
+  // Describes the compose window so plain text detection can be fixed against real Gmail.
+  // Structure only: no addresses, subject or message text, and nothing leaves the clipboard.
+  function modeInfo(body) {
+    let form = body;
+    const bar = toolbarFor(body);
+    while (form.parentElement && form.parentElement !== document.body && !(bar && form.contains(bar))) form = form.parentElement;
+    const flag = (v) => (/^(0|1|true|false|)$/.test(v || '') ? JSON.stringify(v || '') : '(hidden)');
+    const attrs = [...body.attributes].filter((a) => /^(class|contenteditable|g_editable|role|aria-multiline|spellcheck|style)$/.test(a.name)).map((a) => `${a.name}=${a.value}`);
+    return [
+      `gmail-latex ${chrome.runtime.getManifest().version}`,
+      `detected: ${isPlainText(body) ? 'plain' : 'not plain'}`,
+      `body: ${attrs.join(' | ')}`,
+      `parents: ${[1, 2, 3, 4].reduce((l) => { const p = l.n && l.n.parentElement; if (p) { l.out.push(p.className || '-'); l.n = p; } return l; }, { n: body, out: [] }).out.join(' > ')}`,
+      `fields: ${[...form.querySelectorAll('input[type=hidden][name], textarea[name]')].map((i) => `${i.name}=${flag(i.value)}`).join(', ') || 'none'}`,
+      `toolbar: ${bar ? [...bar.querySelectorAll('[role=button]')].map((b) => `${b.getAttribute('command') || b.className.split(' ')[0]}:${b.getAttribute('aria-disabled') || '-'}:${b.offsetParent ? 'shown' : 'hidden'}`).join(', ') : 'none'}`,
+    ].join('\n');
+  }
+
   function addButtons() {
     for (const body of document.querySelectorAll(BODY)) {
       const s = state(body);
@@ -115,6 +133,7 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'LaTeX editor');
     const head = el('div', 'gl-head', 'Write with LaTeX');
+    head.appendChild(el('span', 'gl-version', `v${chrome.runtime.getManifest().version}`));
     const panes = el('div', 'gl-panes');
     const src = el('textarea', 'gl-src');
     src.spellcheck = false;
@@ -129,7 +148,13 @@
     const ok = el('button', 'gl-btn gl-primary', editing ? 'Update email' : 'Insert into email');
     cancel.type = ok.type = 'button';
     panes.append(src, view);
-    foot.append(status, cancel, ok);
+    const info = el('button', 'gl-btn', 'Copy mode info');
+    info.type = 'button';
+    info.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(modeInfo(body)); info.textContent = 'Copied'; }
+      catch (e) { info.textContent = 'Copy failed'; }
+    });
+    foot.append(status, info, cancel, ok);
     panel.append(head, panes, foot);
 
     let html = '';
@@ -141,7 +166,7 @@
       const plain = isPlainText(body);
       ok.disabled = plain || !src.value.trim() || r.errors.length > 0;
       status.classList.toggle('gl-bad', plain || r.errors.length > 0);
-      status.textContent = plain ? PLAIN : r.errors.length ? r.errors[0] : 'The right side is what the recipient sees.';
+      status.textContent = plain ? PLAIN : r.errors.length ? r.errors[0] : 'The recipient sees the right side, unless Gmail\'s plain text mode is on (⋮ menu).';
     };
     const done = () => { render(); if (ok.disabled) return; insert(body, html); close(); };
     src.addEventListener('input', render);
