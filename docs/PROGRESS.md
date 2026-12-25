@@ -121,3 +121,10 @@ Checked Google's Workspace add-on docs.
 - The extension installed and the draft looked right in Gmail. The received message had lost all formatting: fraction, superscript and italics (`y^n` arrived as `yn`).
 - Likely cause, not yet confirmed: the draft was in Gmail's plain text mode. Gmail normally keeps superscripts, so losing them points to a text-only message.
 - Version 0.1.1 blocks inserting when the draft's `ishtml` field says plain text, and explains how to switch it off. Tested on the stand-in page only; the field has not been checked on live Gmail.
+
+### Second real Gmail test: passed (2026-12-25)
+
+- With plain text mode off, a real message sent from Gmail arrived in Gmail on the web with the fraction, superscript, italics and centering intact.
+- This confirms plain text mode caused the flat text in the first test.
+- Cosmetic: the gap before `=` looks tighter than the gap after it.
+- Still to check: the Gmail app on a phone, other mail apps, and whether the plain text warning triggers on live Gmail.
