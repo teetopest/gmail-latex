@@ -2,7 +2,7 @@
 
 A Chrome extension for Gmail. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
 
-**Status:** early version (0.1.0), tested against a stand-in Gmail page. Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** early version (0.1.1). Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Install
 
@@ -18,6 +18,10 @@ A Chrome extension for Gmail. Write LaTeX in the compose window, see it rendered
 3. Click **Insert into email** (or Ctrl/Cmd+Enter), then send as usual.
 
 To change it, click **∑ LaTeX** again. The source is kept until the compose window is closed or Gmail is reloaded.
+
+## If the math arrives as flat text
+
+The draft was probably in plain text mode. In the compose window, open the **⋮** menu and untick **Plain text mode**, then insert the math again before sending.
 
 ## Limits
 

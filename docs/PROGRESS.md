@@ -115,3 +115,9 @@ Checked Google's Workspace add-on docs.
 - [ ] Decide whether PNG attachments are still wanted
 - [ ] Decide how to support writing on a phone
 - [ ] Choose a license, add icons, publish to the Chrome Web Store
+
+### First real Gmail test (2026-12-25)
+
+- The extension installed and the draft looked right in Gmail. The received message had lost all formatting: fraction, superscript and italics (`y^n` arrived as `yn`).
+- Likely cause, not yet confirmed: the draft was in Gmail's plain text mode. Gmail normally keeps superscripts, so losing them points to a text-only message.
+- Version 0.1.1 blocks inserting when the draft's `ishtml` field says plain text, and explains how to switch it off. Tested on the stand-in page only; the field has not been checked on live Gmail.

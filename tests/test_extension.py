@@ -15,7 +15,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKe
 window.inputs=0;document.addEventListener('input',e=>{if(e.target.id==='b')window.inputs++;});</script>
 <div role="dialog" style="width:640px;margin:20px;background:#fff;padding:12px;border-radius:8px">
 <div id="b" contenteditable="true" role="textbox" g_editable="true" style="min-height:330px;font:14px/1.5 Arial;outline:0"><div>Hi Ada,</div><div id="caret"><br></div><div id="sig">-- <br>Signature</div></div>
-<table><tbody><tr class="btC"><td><button>Send</button></td><td>A</td></tr></tbody></table></div></body>"""
+<input type="hidden" name="ishtml" value="1"><table><tbody><tr class="btC"><td><button>Send</button></td><td>A</td></tr></tbody></table></div></body>"""
 SRC = r"""# Test
 
 Energy: $E = mc^2$.
@@ -106,6 +106,12 @@ async def main():
         await page.click(".gl-primary")
         t = await body.inner_text()
         check("update replaces instead of duplicating", "Energy" not in t and t.count("Mass") == 1)
+
+        await page.evaluate("document.querySelector('[name=ishtml]').value='0'")
+        await page.click(".gl-open")
+        check("plain text draft: insert is blocked with a reason", await page.locator(".gl-primary").is_disabled() and "Plain text mode" in await page.locator(".gl-bad").inner_text())
+        await page.click("text=Close")
+        await page.evaluate("document.querySelector('[name=ishtml]').value='1'")
 
         await page.click(".gl-open")
         await page.fill(".gl-src", GALLERY)

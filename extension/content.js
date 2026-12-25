@@ -38,6 +38,18 @@
     return null;
   }
 
+  // In plain text mode Gmail still shows inserted formatting in the draft but sends only
+  // the characters, so y^n arrives as "yn". Gmail keeps the mode in a hidden field.
+  const PLAIN = 'This draft is in plain text mode, so the math would be lost when sent. ' +
+    'Close this, open the ⋮ menu next to the toolbar, and untick "Plain text mode".';
+  function isPlainText(body) {
+    for (let p = body.parentElement; p; p = p.parentElement) {
+      const fields = p.querySelectorAll('input[name="ishtml"]');
+      if (fields.length) return fields.length === 1 && fields[0].value !== '1';
+    }
+    return false;
+  }
+
   function addButtons() {
     for (const body of document.querySelectorAll(BODY)) {
       const s = state(body);
@@ -126,11 +138,12 @@
       const r = GmailLatex.build(src.value);
       html = r.html;
       view.innerHTML = html;
-      ok.disabled = !src.value.trim() || r.errors.length > 0;
-      status.classList.toggle('gl-bad', r.errors.length > 0);
-      status.textContent = r.errors.length ? r.errors[0] : 'The right side is what the recipient sees.';
+      const plain = isPlainText(body);
+      ok.disabled = plain || !src.value.trim() || r.errors.length > 0;
+      status.classList.toggle('gl-bad', plain || r.errors.length > 0);
+      status.textContent = plain ? PLAIN : r.errors.length ? r.errors[0] : 'The right side is what the recipient sees.';
     };
-    const done = () => { if (ok.disabled) return; insert(body, html); close(); };
+    const done = () => { render(); if (ok.disabled) return; insert(body, html); close(); };
     src.addEventListener('input', render);
     ok.addEventListener('click', done);
     cancel.addEventListener('click', () => close(body));
