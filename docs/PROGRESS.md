@@ -145,3 +145,10 @@ Checked Google's Workspace add-on docs.
 - A message with display math arrived in the Gmail app on an iPhone in dark mode. Italics, the superscript, centering and light-on-dark color were all correct.
 - Not yet seen on a phone: fractions, sums, integrals and matrices.
 - Cosmetic: italic `f` touches the bracket after it, as in `f(x)`.
+
+### Lighter math, version 0.1.4 (2026-12-25)
+
+- Fractions, sums, integrals and a matrix all laid out correctly in the Gmail phone app.
+- User feedback: the math looks too bold there. The phone used STIX Two Math, which has heavier strokes than Times. Times is now first in the font list (the look approved on 2026-12-12) and the math is slightly smaller (1.1em, was 1.15em).
+- Also: space between an italic `f` and its bracket, and between an integral sign and its upper limit.
+- Compared side by side here; not yet seen on a phone.

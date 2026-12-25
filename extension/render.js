@@ -6,7 +6,9 @@
 (function (root) {
   'use strict';
 
-  const MATH_FONT = "'STIX Two Math','Cambria Math','Times New Roman',Times,serif";
+  // Times first: the math fonts have heavier strokes and look bold on phones, above all in
+  // dark mode. They stay as fallbacks for symbols Times lacks.
+  const MATH_FONT = "'Times New Roman',Times,'STIX Two Math','Cambria Math',serif";
   const NB = '\u00a0', THIN = '\u2009', MED = '\u2005';
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -89,13 +91,13 @@
       if (pendingFn && b.kind !== 'open' && b.kind !== 'rel' && b.kind !== 'bin') out += THIN;
       pendingFn = false;
       let kind = b.kind;
-      if (kind === 'rel' && prev && hasNext) // Italic letters lean into the space after them, so give them a hair more.
-        out += (ctx.script || prev === 'rel' ? '' : (/font-style:italic">[^<]*<\/span>$/.test(out) ? '\u200a' : '') + NB) + html + (ctx.script ? '' : ' ');
+      if (kind === 'rel' && prev && hasNext) out += (ctx.script || prev === 'rel' ? '' : NB) + html + (ctx.script ? '' : ' ');
       else if (kind === 'bin' && operand && hasNext) out += ctx.script ? html : MED + html + MED;
       else if (kind === 'bin') { out += html; kind = 'open'; }   // unary sign: no space after it
       else if (kind === 'punct') out += html + (hasNext ? (ctx.script ? '' : ' ') : '');
       else if (kind === 'bigop') out += (operand ? THIN : '') + html + THIN;
       else if (kind === 'func') out += (operand ? THIN : '') + html;
+      else if (kind === 'open' && />f<\/span>$/.test(out)) out += '\u200a' + html;   // italic f leans into the bracket
       else out += html;
       if (kind !== 'space') prev = kind;
     });
@@ -108,9 +110,9 @@
   const sub = (b) => `<sub style="font-size:0.7em;line-height:0;vertical-align:sub">${b.html}</sub>`;
 
   // Superscript and subscript on the same base, one above the other.
-  function bothScripts(lo, hi, gap) {
+  function bothScripts(lo, hi, gap, lean = 0) {      // lean: shift the upper one right, clear of an integral's hook
     return span('display:inline-block;vertical-align:middle;text-align:left;white-space:nowrap;line-height:1',
-      `<span style="display:block;font-size:0.7em;padding-bottom:${gap}em">${hi ? hi.html : NB}</span>` +
+      `<span style="display:block;font-size:0.7em;padding-bottom:${gap}em${lean ? `;padding-left:${lean}em` : ''}">${hi ? hi.html : NB}</span>` +
       `<span style="display:block;font-size:0.7em">${lo ? lo.html : NB}</span>`);
   }
 
@@ -125,7 +127,7 @@
     const s = hi && script(hi, ctx);
     if (INTEGRAL.has(op)) {
       const base = layout(baseNode, ctx);
-      return box(base.html + bothScripts(l, s, ctx.display ? 1.1 : 0.4), ctx.display ? 2.2 : 1.5, 'bigop');
+      return box(base.html + bothScripts(l, s, ctx.display ? 1.1 : 0.4, 0.3), ctx.display ? 2.2 : 1.5, 'bigop');
     }
     const b = layout(baseNode, ctx);
     // A tall base (a bracketed fraction or matrix) needs its scripts at the corners.
@@ -306,7 +308,7 @@
     }
     const doc = new DOMParser().parseFromString(mathml, 'text/html');
     const b = inner(doc.querySelector('math'), { display, script: false });
-    const font = `font-family:${MATH_FONT};font-size:1.15em;line-height:1.3`;
+    const font = `font-family:${MATH_FONT};font-size:1.1em;line-height:1.3`;
     const html = display
       ? `<div style="${font};text-align:center;margin:0.8em 0">${b.html}</div>`
       : `<span style="${font}">${b.html}</span>`;
