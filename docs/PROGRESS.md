@@ -152,3 +152,8 @@ Checked Google's Workspace add-on docs.
 - User feedback: the math looks too bold there. The phone used STIX Two Math, which has heavier strokes than Times. Times is now first in the font list (the look approved on 2026-12-12) and the math is slightly smaller (1.1em, was 1.15em).
 - Also: space between an italic `f` and its bracket, and between an integral sign and its upper limit.
 - Compared side by side here; not yet seen on a phone.
+
+### License and look settled (2026-12-25)
+
+- Version 0.1.4 checked on a phone by the user: the look is approved.
+- License: MIT, copyright Ibrahim Toheeb.

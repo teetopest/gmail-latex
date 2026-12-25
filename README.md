@@ -36,3 +36,7 @@ KaTeX parses the LaTeX. `extension/render.js` then lays it out using only inline
 `web/index.html` is an earlier standalone prototype.
 
 Test: `python3 tests/test_extension.py` (needs Playwright with Chromium).
+
+## License
+
+[MIT](LICENSE), copyright 2026 Ibrahim Toheeb. Bundled libraries keep their own licenses, in `extension/vendor`: KaTeX and marked.
