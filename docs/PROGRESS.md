@@ -99,3 +99,19 @@ Checked Google's Workspace add-on docs.
 - Tested: the body has no `<img>` or `cid:` references, and it has 3 KaTeX blocks. A render with no web fonts looks like readable text math.
 - Not tested: how Gmail itself handles the `<style>` block and the KaTeX layout. This needs a real test in Gmail.
 - Not done: attaching the PNGs in the sending step (it comes with Gmail sending).
+
+## 2026-12-25: Gmail extension, version 0.1.0
+
+- Built the plugin as a Chrome extension (`extension/`). It adds a "∑ LaTeX" button to Gmail's compose toolbar, with source on the left and a live preview on the right. It needs no Google Cloud client, because Gmail itself sends the message.
+- Correction to the 2026-12-12 text-math export: it used KaTeX's HTML, which looked right in Apple Mail but relies on `position`. Gmail does not list that property as supported, and style blocks are lost when HTML is put into the compose window. The layout would likely have broken in Gmail.
+- New renderer (`extension/render.js`) produces text math with supported inline styles only. The preview and the inserted email are the same HTML.
+- Tests: 23 checks pass in Chromium with the real extension on a stand-in Gmail page. Bugs found and fixed: lost `\bar` and `\vec` accents, and prices read as math.
+- Not tested: the real Gmail site, and how a sent message looks in the Gmail app.
+- PNG attachments (chosen on 2026-12-12) are not in the extension.
+
+### Next steps (updated)
+
+- [ ] Send a real test email from Gmail and check it in the Gmail app
+- [ ] Decide whether PNG attachments are still wanted
+- [ ] Decide how to support writing on a phone
+- [ ] Choose a license, add icons, publish to the Chrome Web Store

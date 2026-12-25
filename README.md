@@ -1,11 +1,34 @@
 # gmail-latex
 
-Write email with LaTeX math and have recipients see the rendered equations.
+A Chrome extension for Gmail. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
 
-**Status:** planning. See [docs/PLAN.md](docs/PLAN.md) for the design and [docs/PROGRESS.md](docs/PROGRESS.md) for the development log.
+**Status:** early version (0.1.0), tested against a stand-in Gmail page. Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
-## Goal
+## Install
 
-- Compose email in Gmail (including the Gmail app) with inline LaTeX, e.g. `$E = mc^2$` or `$$\int_0^1 x^2\,dx$$`.
-- Send it so that recipients see rendered math, whatever their mail client.
-- Keep the LaTeX source so the sender can edit the equation later.
+1. Download this repo (**Code > Download ZIP**) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `extension` folder.
+4. Reload Gmail.
+
+## Use
+
+1. Open a compose window and click **∑ LaTeX** in its toolbar.
+2. Write on the left. Use `$...$` for inline math, `$$...$$` for display math, and Markdown for headings, bold and lists. The right side shows what the recipient sees.
+3. Click **Insert into email** (or Ctrl/Cmd+Enter), then send as usual.
+
+To change it, click **∑ LaTeX** again. The source is kept until the compose window is closed or Gmail is reloaded.
+
+## Limits
+
+- Runs in Gmail in a desktop browser. Phone apps do not run Chrome extensions, so you can read these emails there but not write them.
+- Wide braces and hats (`\underbrace`, `\widehat`) are not stretched to full width.
+- Outlook on Windows uses Word to display email and may lay out fractions poorly. Not tested.
+
+## How it works
+
+KaTeX parses the LaTeX. `extension/render.js` then lays it out using only inline styles that [Gmail supports](https://developers.google.com/workspace/gmail/design/css). KaTeX's own HTML is not used because it depends on `position`, which is not on that list. The extension asks for no permissions beyond running on mail.google.com, and makes no network requests of its own.
+
+`web/index.html` is an earlier standalone prototype.
+
+Test: `python3 tests/test_extension.py` (needs Playwright with Chromium).

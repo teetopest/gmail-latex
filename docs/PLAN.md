@@ -1,5 +1,7 @@
 # Plan
 
+> Update 2026-12-25: the plugin is now a Chrome extension that inserts text math into Gmail. Sections 2 and 3 describe the earlier image and Gmail API design. See PROGRESS.md.
+
 ## 1. Constraints that shape the design
 
 1. **Recipients cannot render LaTeX or MathJax.** Gmail, Outlook and most mobile clients show whatever HTML the message contains. Math therefore has to arrive as one of:
