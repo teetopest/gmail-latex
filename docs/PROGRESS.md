@@ -173,3 +173,9 @@ Checked Google's Workspace add-on docs.
 
 - PostTeX 1.0.0 submitted by the user for Google's review, as a free, public, non-trader listing.
 - Next: wait for the result, then add the store link to the README and announce it.
+
+### Live in the Chrome Web Store (2026-12-26)
+
+- PostTeX 1.0.0 passed review and is public: https://chromewebstore.google.com/detail/nieknejfpjmlbpbnklceekiiebcclnfe
+- README now links to the store.
+- Next: announce it, collect feedback from first users.
