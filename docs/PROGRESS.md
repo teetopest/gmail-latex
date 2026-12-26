@@ -179,3 +179,5 @@ Checked Google's Workspace add-on docs.
 - PostTeX 1.0.0 passed review and is public: https://chromewebstore.google.com/detail/nieknejfpjmlbpbnklceekiiebcclnfe
 - README now links to the store.
 - Next: announce it, collect feedback from first users.
+
+- Credit name set to Toheeb Ibrahim, matching the store. The LICENSE file inside the published 1.0.0 package still has the old order and will be corrected in the next version.

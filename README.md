@@ -45,7 +45,7 @@ Test: `python3 tests/test_extension.py` (needs Playwright with Chromium).
 
 ## License
 
-[MIT](LICENSE), copyright 2026 Ibrahim Toheeb. Bundled libraries keep their own licenses, in `extension/vendor`: KaTeX and marked.
+[MIT](LICENSE), copyright 2026 Toheeb Ibrahim. Bundled libraries keep their own licenses, in `extension/vendor`: KaTeX and marked.
 
 Privacy: PostTeX collects nothing. See [PRIVACY.md](PRIVACY.md).
 
