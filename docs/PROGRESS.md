@@ -253,3 +253,14 @@ Checked Google's Workspace add-on docs.
 - The broken paste in the Outlook phone app used the Gmail layout: the exponent was resized normal text, not a raised character. The Gmail/Outlook choice was easy to miss on a phone.
 - The copy button now says "Copy for Gmail" or "Copy for Outlook", the chosen app stands out, and step 2 of the instructions says to pick the app.
 - Still to confirm: the Outlook layout in the Outlook phone app.
+- Confirmed by the user: the Outlook layout works in the Outlook phone app.
+- Extension 1.0.1 uploaded to the Chrome Web Store by the user (2026-12-30).
+
+### Where PostTeX works, confirmed by real use
+
+| | Gmail | Outlook |
+|---|---|---|
+| Computer | Chrome extension, and PostTeX Web | PostTeX Web (Outlook on the web) |
+| Phone | PostTeX Web with the Gmail app | PostTeX Web with the Outlook app |
+
+Not tested: Outlook desktop apps, Yahoo, Proton, Apple Mail with PostTeX Web, Firefox and Edge.

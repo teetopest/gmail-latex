@@ -31,7 +31,7 @@ The draft was probably in plain text mode. In the compose window, open the **⋮
 
 ## Limits
 
-- Runs in Gmail in a desktop browser. Phone apps do not run Chrome extensions, so you can read these emails there but not write them.
+- The extension runs in Gmail in Chrome on a computer. On a phone, use PostTeX Web, which works with the Gmail and Outlook apps.
 - Wide braces and hats (`\underbrace`, `\widehat`) are not stretched to full width.
 - Outlook on Windows uses Word to display email and may lay out fractions poorly. Not tested.
 
