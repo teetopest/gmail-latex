@@ -229,3 +229,9 @@ Checked Google's Workspace add-on docs.
 - User test of 1.4 in Outlook on the web: correct after pasting, but plain, because merging dropped the fonts and sizes.
 - The Outlook layout now includes Times lettering and large symbols. They appear when Outlook is set to "Keep source formatting"; otherwise they are dropped and the math still reads correctly. Tested in both paste modes in Microsoft's editor.
 - 1.5 confirmed by the user in Outlook on the web with "Keep source formatting": Times lettering and large integral signs survive pasting. Integral limits then moved further apart.
+
+### PostTeX Web 1.0: first published version (2026-12-29)
+
+- The finished page is released as version 1.0. The numbers 1.1 to 1.5 above were test versions before publication.
+- Includes: live preview, example emails, copying for Gmail and for Outlook on the web, symbol buttons, saved draft, light and dark mode.
+- The Chrome extension has its own version number, also 1.0.0 in the store.
