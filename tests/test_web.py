@@ -54,6 +54,18 @@ async def main():
         check("clear deletes the draft", await q.input_value("#src") == "")
         check("nothing is sent to other sites", not out, str(out[:2]))
         check("no page errors", not errs, "; ".join(errs)[:200])
+        # Every way of copying, from a dark page, must paste without this page's colors.
+        k = await b.new_context(color_scheme="dark"); f = await k.new_page(); await f.goto(URL)
+        PICK = "s=>{document.activeElement.blur();const r=document.createRange();r.selectNodeContents(document.querySelector(s));const t=getSelection();t.removeAllRanges();t.addRange(r)}"
+        for way, target in (("button", None), ("preview selected by hand", "#view"), ("one equation", "#view sup"), ("select all", "body")):
+            if target: await f.evaluate(PICK, target); await f.keyboard.press("ControlOrMeta+c")
+            else: await f.click("#copy")
+            g = await k.new_page(); await g.set_content('<div id=e contenteditable style="color:#222"></div>')
+            await g.click("#e"); await g.keyboard.press("ControlOrMeta+v"); await g.wait_for_timeout(300)
+            h = await g.inner_html("#e"); t = await g.inner_text("#e")
+            check(f"dark page, {way}: no copied colors", t.strip() and "color:" not in h and "background" not in h and "Get it for Gmail" not in t, repr(t[:30]))
+            await g.close()
+        check("preview is dark text on white in dark mode", await f.evaluate("getComputedStyle(view).color+getComputedStyle(view).backgroundColor") == "rgb(34, 34, 34)rgb(255, 255, 255)")
         for scheme in ("light", "dark"):
             k = await b.new_context(viewport={"width": 390, "height": 844}, color_scheme=scheme, device_scale_factor=2)
             f = await k.new_page(); await f.goto(URL)

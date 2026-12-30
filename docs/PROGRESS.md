@@ -194,3 +194,9 @@ Checked Google's Workspace add-on docs.
 - [ ] Turn on GitHub Pages
 - [ ] Paste tests in real email services and on a phone
 - [ ] Add the page's address for search engines once it is final
+
+### First PostTeX Web test: invisible text (2026-12-29)
+
+- User report: text pasted into Gmail was invisible until highlighted.
+- Reproduced: in dark mode, selecting the preview and copying it by hand carried the page's light text color. The copy button was not affected in Chromium.
+- Fixed: copying by hand now gives the same clean HTML as the button, and the preview is always dark text on white. Not yet confirmed in Gmail.

@@ -52,6 +52,34 @@
     return done;
   }
 
+  // Copying the preview by hand would carry this page's own colors into the email, and light
+  // text from dark mode would vanish on a white page. Put the clean HTML there instead.
+  document.addEventListener('copy', (e) => {
+    const sel = getSelection();
+    if (!sel.rangeCount || sel.isCollapsed || !src.value.trim() || document.activeElement === src) return;
+    const range = sel.getRangeAt(0);
+    if (!range.intersectsNode(view)) return;
+    let rich = html;                                   // a selection reaching past the preview: whole message
+    let plain = src.value;
+    if (view.contains(range.commonAncestorContainer)) {
+      let part = range.cloneContents();
+      let at = range.commonAncestorContainer;
+      if (at.nodeType !== 1) at = at.parentElement;
+      for (; at !== view; at = at.parentElement) {     // keep the styles of the elements around it
+        const shell = at.cloneNode(false);
+        shell.appendChild(part);
+        part = shell;
+      }
+      const box = document.createElement('div');
+      box.appendChild(part);
+      rich = box.innerHTML;
+      plain = sel.toString();
+    }
+    e.preventDefault();
+    e.clipboardData.setData('text/html', `<div>${rich}</div>`);
+    e.clipboardData.setData('text/plain', plain);
+  });
+
   copy.addEventListener('click', async () => {
     const rich = `<div>${html}</div>`;
     let ok = copyByEvent(rich, src.value);
