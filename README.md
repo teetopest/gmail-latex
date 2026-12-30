@@ -1,6 +1,6 @@
 # PostTeX
 
-A Chrome extension for Gmail™. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
+**[Try it in your browser](https://teetopest.github.io/posttex/)**, or add it to Gmail™ as a Chrome extension. Write LaTeX in the compose window, see it rendered as you type, and send it as readable text math (not images). Recipients need nothing installed.
 
 **Status:** version 1.0.0, live in the [Chrome Web Store](https://chromewebstore.google.com/detail/nieknejfpjmlbpbnklceekiiebcclnfe). Sending confirmed from Gmail on the web; receiving confirmed on the web and in the Gmail phone app. Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -39,7 +39,7 @@ The draft was probably in plain text mode. In the compose window, open the **⋮
 
 KaTeX parses the LaTeX. `extension/render.js` then lays it out using only inline styles that [Gmail supports](https://developers.google.com/workspace/gmail/design/css). KaTeX's own HTML is not used because it depends on `position`, which is not on that list. The extension asks for no permissions beyond running on mail.google.com, and makes no network requests of its own.
 
-**PostTeX Web 1.0** (`index.html` and `web/`) is a page version for other browsers and email services: write, copy, paste. It uses the same `extension/render.js`, so there is one math engine to maintain.
+**[PostTeX Web 1.0](https://teetopest.github.io/posttex/)** (`index.html` and `web/`) is a page version for other browsers and email services: write, copy, paste. It uses the same `extension/render.js`, so there is one math engine to maintain.
 
 Tests: `python3 tests/test_extension.py` and `python3 tests/test_web.py` (need Playwright with Chromium).
 

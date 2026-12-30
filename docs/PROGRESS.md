@@ -235,3 +235,9 @@ Checked Google's Workspace add-on docs.
 - The finished page is released as version 1.0. The numbers 1.1 to 1.5 above were test versions before publication.
 - Includes: live preview, example emails, copying for Gmail and for Outlook on the web, symbol buttons, saved draft, light and dark mode.
 - The Chrome extension has its own version number, also 1.0.0 in the store.
+
+### Page online, search setup, extension 1.0.1 (2026-12-29)
+
+- Repository renamed `posttex`, GitHub Pages turned on. Address: https://teetopest.github.io/posttex/
+- For search engines: canonical address, description, structured data, sharing image and `sitemap.xml`. Next: verify the page in Google Search Console and request indexing.
+- Extension 1.0.1 prepared: accents stay centered on Greek letters, credit name corrected in the license, homepage link. No new permissions. To be uploaded by the user.

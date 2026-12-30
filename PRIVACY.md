@@ -22,6 +22,6 @@ PostTeX does not collect, sell or share any data. This policy covers the browser
 
 If this ever changes, this page will be updated before the new version is released.
 
-Questions: open an issue at https://github.com/teetopest/gmail-latex/issues
+Questions: open an issue at https://github.com/teetopest/posttex/issues
 
 PostTeX is an independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.

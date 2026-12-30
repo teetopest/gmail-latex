@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PostTeX: LaTeX math for Gmail™",
   "short_name": "PostTeX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write LaTeX in Gmail and see it rendered as you type. Equations are sent as real text, so recipients need nothing installed.",
   "icons": {
     "16": "icons/icon16.png",
@@ -26,5 +26,6 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "homepage_url": "https://teetopest.github.io/posttex/"
 }

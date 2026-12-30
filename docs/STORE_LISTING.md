@@ -37,7 +37,7 @@ GOOD TO KNOW
 • Turn off Gmail's "Plain text mode" before sending. PostTeX warns you if it is on.
 • Some desktop mail apps, such as Outlook for Windows, may display fractions differently.
 
-PostTeX is free and open source: https://github.com/teetopest/gmail-latex
+PostTeX is free and open source: https://github.com/teetopest/posttex
 
 PostTeX is an independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.
 ```
@@ -47,8 +47,8 @@ PostTeX is an independent project, not affiliated with or endorsed by Google. Gm
 - **Store icon:** `icon128.png`
 - **Screenshots:** `screenshot-1-editor.png`, then `screenshot-2-received.png`
 - **Small promo tile:** `promo-440x280.png`
-- **Homepage URL:** https://github.com/teetopest/gmail-latex
-- **Support URL:** https://github.com/teetopest/gmail-latex/issues
+- **Homepage URL:** https://github.com/teetopest/posttex
+- **Support URL:** https://github.com/teetopest/posttex/issues
 
 ## Privacy tab
 
@@ -66,7 +66,7 @@ PostTeX runs only on mail.google.com. It needs the page to add its button to the
 
 - **Remote code:** No, I am not using remote code.
 - **Data usage:** leave every data type unticked, because PostTeX collects none. Then read and tick the certification boxes.
-- **Privacy policy URL:** https://github.com/teetopest/gmail-latex/blob/main/PRIVACY.md
+- **Privacy policy URL:** https://github.com/teetopest/posttex/blob/main/PRIVACY.md
 
 ## Test instructions tab
 

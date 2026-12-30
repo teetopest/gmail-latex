@@ -43,6 +43,9 @@ async def main():
         await q.set_viewport_size({"width":440,"height":280})
         await q.set_content(f'<body style="margin:0;width:440px;height:280px;background:#dfe9e6;color:#0f3d38;display:flex;align-items:center;justify-content:center;gap:24px"><div style="width:112px;height:112px">{SVG}</div><div><div style="font:700 42px Arial">PostTeX</div><div style="font:18px/1.35 Arial;margin-top:4px">LaTeX math<br>in your email</div></div>')
         await q.screenshot(path=R/"store/promo-440x280.png")
+        await q.set_viewport_size({"width":1200,"height":630})
+        await q.set_content(f'<body style="margin:0;width:1200px;height:630px;box-sizing:border-box;padding:0 90px;background:#fff;color:#1d1d1f;display:flex;align-items:center;gap:70px;font-family:-apple-system,Inter,Helvetica,Arial,sans-serif"><div style="width:230px;height:230px;flex:none">{SVG}</div><div><div style="font-weight:600;font-size:46px;color:#0c4a44">PostTeX</div><div style="font-weight:600;font-size:74px;line-height:1.05;letter-spacing:-.025em;margin:10px 0 20px">Send the equation, not a photo of it.</div><div style="font-size:31px;color:#6e6e73">LaTeX math for Gmail and Outlook</div></div>')
+        await q.screenshot(path=R/"store/social-1200x630.png")
         await q.set_viewport_size({"width":520,"height":300})
         import base64
         ic = lambda s: "data:image/png;base64,"+base64.b64encode((ext/f"icons/icon{s}.png").read_bytes()).decode()
