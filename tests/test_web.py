@@ -39,6 +39,7 @@ async def main():
         if SHOTS: await q.locator("#write").screenshot(path=SHOTS/"web-outlook.png")
         h = await q.inner_html("#view")
         check("Outlook layout uses no styling that Outlook drops", "∫" in h and "<table" in h and "inline-block" not in h and "<sup" not in h)
+        check("button names the chosen app", await q.inner_text("#copy") == "Copy for Outlook")
         await q.reload()
         check("Outlook choice is remembered", await q.locator("input[value=outlook]").is_checked())
         await q.locator(".pick label").nth(0).click()

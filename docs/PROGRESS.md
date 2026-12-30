@@ -247,3 +247,9 @@ Checked Google's Workspace add-on docs.
 - PostTeX Web on a phone, pasted into the Gmail app: works (user test). This is the first way to write math emails with PostTeX from a phone.
 - Pasted into the Outlook phone app: does not work. What it shows is not yet known.
 - Page verified in Google Search Console and indexing requested by the user.
+
+### PostTeX Web 1.1 (2026-12-30)
+
+- The broken paste in the Outlook phone app used the Gmail layout: the exponent was resized normal text, not a raised character. The Gmail/Outlook choice was easy to miss on a phone.
+- The copy button now says "Copy for Gmail" or "Copy for Outlook", the chosen app stands out, and step 2 of the instructions says to pick the app.
+- Still to confirm: the Outlook layout in the Outlook phone app.

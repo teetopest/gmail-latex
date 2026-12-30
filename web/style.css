@@ -108,8 +108,8 @@ footer p + p { margin-top: 6px; }
 .pick label { cursor: pointer; position: relative; }
 .pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .pick span { display: block; padding: 7px 14px; border-radius: 980px; font-size: 14px; font-weight: 500; color: var(--soft); }
-.pick input:checked + span { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.16); }
-@media (prefers-color-scheme: dark) { .pick input:checked + span { background: #48484c; } }
+.pick input:checked + span { background: var(--deep, #0c4a44); color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.16); }
+@media (prefers-color-scheme: dark) { .pick input:checked + span { background: #1f7a6d; } }
 .pick input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 1px; }
 #view table { font: inherit; }
 footer .made { color: var(--ink); font-size: 15px; font-weight: 500; }

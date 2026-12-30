@@ -37,7 +37,7 @@ Thanks,
 Maya`],
   ];
   const EXAMPLE = EXAMPLES[0][1];
-  const READY = 'Look right? Copy it, then paste it into your email.';
+  const READY = 'Using Outlook instead? Choose it above the preview first.';
   const READY_OUTLOOK = 'In Outlook, paste with “Keep source formatting” so it looks like this.';
   let html = '';
 
@@ -59,6 +59,7 @@ Maya`],
   function render() {
     const text = src.value;
     const outlook = target() === 'outlook';
+    copy.textContent = outlook ? 'Copy for Outlook' : 'Copy for Gmail';
     const r = GmailLatex.build(text, outlook ? { math: PostTeXOutlook.renderMath } : {});
     html = r.html;
     if (text.trim()) view.innerHTML = html;
@@ -143,7 +144,7 @@ Maya`],
         ok = true;
       } catch (e) { ok = false; }
     }
-    if (ok) say('Copied! Now paste it into your email.');
+    if (ok) say(`Copied! Now paste it into ${target() === 'outlook' ? 'Outlook' : 'Gmail'}.`);
     else say('Your browser didn\'t let me copy that. Select the preview and copy it by hand.', true);
   });
 

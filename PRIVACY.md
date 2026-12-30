@@ -15,7 +15,7 @@ PostTeX does not collect, sell or share any data. This policy covers the browser
 
 - **Your message:** It is turned into math inside your browser and never sent anywhere.
 - **Saved draft:** The page keeps your current draft, and whether you chose Gmail or Outlook, in this browser's own storage. **Clear** deletes it. Nobody else can see it unless they use the same browser on your device.
-- **Copying:** When you press **Copy for email**, your message goes to your device's clipboard.
+- **Copying:** When you press the **Copy** button, your message goes to your device's clipboard.
 - **Hosting:** The page has no analytics, cookies or advertising. It is hosted by GitHub Pages, and GitHub may log visitors' IP addresses for security under its own privacy statement.
 
 ## Changes and questions
