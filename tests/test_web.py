@@ -29,6 +29,7 @@ async def main():
         await q.goto(URL)
         check("example is rendered on arrival", await q.locator("#view sup").count() >= 1)
         if SHOTS: await q.screenshot(path=SHOTS/"web-desktop.png", full_page=True)
+        check("tile equations are drawn", await q.locator("[data-math] sup").count() >= 3)
         await q.fill("#src", MATH)
         sent = await q.locator("#view").inner_html()
         await q.click("#copy")
@@ -66,12 +67,14 @@ async def main():
             # As if a dark-mode browser fills in white wherever no color was given.
             await g.set_content("<body style='color:#fff'>" + h)
             seen = await g.evaluate("(()=>{const w=document.createTreeWalker(document.body,4),s=new Set();let n;while(n=w.nextNode())if(n.data.trim())s.add(getComputedStyle(n.parentElement).color);return [...s]})()")
-            check(f"dark page, {way}: every letter stays black", t.strip() and seen == ["rgb(0, 0, 0)"] and "background" not in h and "Get it for Gmail" not in t, str(seen))
+            check(f"dark page, {way}: every letter stays black", t.strip() and seen == ["rgb(0, 0, 0)"] and "background" not in h and "Get PostTeX" not in t, str(seen))
             await g.close()
         check("preview is dark text on white in dark mode", await f.evaluate("getComputedStyle(view).color+getComputedStyle(view).backgroundColor") == "rgb(34, 34, 34)rgb(255, 255, 255)")
         for scheme in ("light", "dark"):
             k = await b.new_context(viewport={"width": 390, "height": 844}, color_scheme=scheme, device_scale_factor=2)
             f = await k.new_page(); await f.goto(URL)
+            if SHOTS: await f.screenshot(path=SHOTS/f"web-phone-{scheme}-full.png", full_page=True)
+            await f.evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('#write').scrollIntoView()")
             check(f"phone, {scheme}: no sideways scrolling, copy button on screen", await f.evaluate("document.documentElement.scrollWidth<=390 && document.querySelector('#copy').getBoundingClientRect().bottom<=innerHeight"))
             if SHOTS: await f.screenshot(path=SHOTS/f"web-phone-{scheme}.png")
         await b.close()

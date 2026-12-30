@@ -137,6 +137,9 @@
     $('keys').appendChild(b);
   }
 
+  // The equations in the feature tiles are drawn by the same renderer as the emails.
+  for (const n of document.querySelectorAll('[data-math]')) n.innerHTML = GmailLatex.renderMath(n.dataset.math, n.tagName === 'DIV').html;
+
   const saved = store.get();
   src.value = saved === null ? EXAMPLE : saved;
   render();

@@ -206,3 +206,8 @@ Checked Google's Workspace add-on docs.
 
 - Web version 1.1 confirmed working by the user: copied from the page, pasted into Gmail and sent, with readable text. Which browser was used is not recorded.
 - Next: turn on GitHub Pages, then test from a phone and with Outlook on the web.
+
+### PostTeX Web 1.2: new design (2026-12-29)
+
+- Redesigned at the user's request in the style of Apple's product pages: system font (San Francisco on Apple devices), large centered headlines, white space, rounded tiles, translucent menu bar, light and dark. PostTeX's own icon and colors are kept.
+- Editor, copying and math engine unchanged from 1.1.
