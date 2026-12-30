@@ -241,3 +241,9 @@ Checked Google's Workspace add-on docs.
 - Repository renamed `posttex`, GitHub Pages turned on. Address: https://teetopest.github.io/posttex/
 - For search engines: canonical address, description, structured data, sharing image and `sitemap.xml`. Next: verify the page in Google Search Console and request indexing.
 - Extension 1.0.1 prepared: accents stay centered on Greek letters, credit name corrected in the license, homepage link. No new permissions. To be uploaded by the user.
+
+### Phone tests (2026-12-30)
+
+- PostTeX Web on a phone, pasted into the Gmail app: works (user test). This is the first way to write math emails with PostTeX from a phone.
+- Pasted into the Outlook phone app: does not work. What it shows is not yet known.
+- Page verified in Google Search Console and indexing requested by the user.
