@@ -203,3 +203,6 @@ Checked Google's Workspace add-on docs.
 
 - Second report the same evening: the sent text was pure white, a color the preview never uses. The earlier fix did not address this. Likely cause, not confirmed: the copied HTML set no text color, and a browser in dark mode filled in white.
 - Web version 1.1: every copied block now states black text. Tested by forcing white wherever a color is missing. Not yet confirmed in the user's browser or Gmail.
+
+- Web version 1.1 confirmed working by the user: copied from the page, pasted into Gmail and sent, with readable text. Which browser was used is not recorded.
+- Next: turn on GitHub Pages, then test from a phone and with Outlook on the web.
