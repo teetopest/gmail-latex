@@ -4,9 +4,41 @@
   const $ = (id) => document.getElementById(id);
   const src = $('src'), view = $('view'), status = $('status'), copy = $('copy');
   const KEY = 'posttex-draft';
-  const EXAMPLE = 'Hi Ada,\n\nThe Bernoulli equation is\n\n$$\\frac{dy}{dx} + p(x)\\,y = q(x)\\,y^n$$\n\n' +
-    'where $n \\neq 0, 1$. Setting $v = y^{1-n}$ makes it linear.\n\nSee you on Monday!';
-  const READY = 'Copy it, then paste into your email.';
+  // Real-sounding emails to start from. The first one is shown to new visitors.
+  const EXAMPLES = [
+    ['a question for your professor', String.raw`Dear Professor,
+
+I'm stuck on question 3. Integrating by parts, I get
+
+$$\int_0^1 x e^x\,dx = e - \int_0^1 e^x\,dx$$
+
+My answer is $e$, but the book says $1$. Did I lose the last term?
+
+Thank you,
+Sam`],
+    ['a hand for a classmate', String.raw`Hey! You were so close.
+
+For $x^2 - 5x + 6 = 0$, the formula gives
+
+$$x = \frac{5 \pm \sqrt{25 - 24}}{2}$$
+
+so $x = 2$ or $x = 3$. You had $\sqrt{25 + 24}$, and that one sign changed everything.
+
+See you in the library?`],
+    ['a result for your team', String.raw`Hi all,
+
+Good news: the fit is holding up. The slope is $\hat{\beta} = 2.4 \pm 0.3$, using the usual estimate
+
+$$\hat{\beta} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}$$
+
+Could someone check my numbers before Friday?
+
+Thanks,
+Maya`],
+  ];
+  const EXAMPLE = EXAMPLES[0][1];
+  const READY = 'Look right? Copy it, then paste it into your email.';
+  const READY_OUTLOOK = 'In Outlook, paste with “Keep source formatting” so it looks like this.';
   let html = '';
 
   // Storage can be missing or blocked, for example in private windows.
@@ -15,16 +47,24 @@
     set(v) { try { v === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* not saved */ } },
   };
 
+  const target = () => document.querySelector('input[name="to"]:checked').value;
+  const TO = 'posttex-target';
+  for (const r of document.querySelectorAll('input[name="to"]')) {
+    try { if (localStorage.getItem(TO) === r.value) r.checked = true; } catch (e) { /* default */ }
+    r.addEventListener('change', () => { try { localStorage.setItem(TO, r.value); } catch (e) { /* not saved */ } render(); });
+  }
+
   function say(text, bad) { status.textContent = text; status.classList.toggle('bad', !!bad); }
 
   function render() {
     const text = src.value;
-    const r = GmailLatex.build(text);
+    const outlook = target() === 'outlook';
+    const r = GmailLatex.build(text, outlook ? { math: PostTeXOutlook.renderMath } : {});
     html = r.html;
     if (text.trim()) view.innerHTML = html;
-    else view.innerHTML = '<span class="hint">Your message will appear here.</span>';
+    else view.innerHTML = '<span class="hint">Start typing, and your email will appear here.</span>';
     copy.disabled = !text.trim() || r.errors.length > 0;
-    say(r.errors.length ? r.errors[0] : text.trim() ? READY : '', r.errors.length > 0);
+    say(r.errors.length ? `Something in your LaTeX isn't quite right. ${r.errors[0]}` : text.trim() ? (outlook ? READY_OUTLOOK : READY) : '', r.errors.length > 0);
   }
 
   // Say outright that the text is black. If it is left unset, a browser in dark mode may fill in
@@ -103,17 +143,23 @@
         ok = true;
       } catch (e) { ok = false; }
     }
-    if (ok) say('Copied. Now paste it into your email.');
-    else say('Your browser blocked copying. Select the preview and copy it yourself.', true);
+    if (ok) say('Copied! Now paste it into your email.');
+    else say('Your browser didn\'t let me copy that. Select the preview and copy it by hand.', true);
   });
 
   src.addEventListener('input', () => { store.set(src.value); render(); });
-  $('example').addEventListener('click', () => {
-    if (src.value.trim() && src.value !== EXAMPLE && !confirm('Replace your message with the example?')) return;
-    src.value = EXAMPLE; store.set(null); render();
+  const untouched = () => !src.value.trim() || EXAMPLES.some((x) => x[1] === src.value);
+  EXAMPLES.forEach(([name, text], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name;
+    b.addEventListener('click', () => {
+      if (!untouched() && !confirm('Swap your message for this example? You will lose what you wrote.')) return;
+      src.value = text; store.set(null); render();
+    });
+    $('try').appendChild(b);
   });
   $('clear').addEventListener('click', () => {
-    if (src.value.trim() && src.value !== EXAMPLE && !confirm('Delete your message?')) return;
+    if (!untouched() && !confirm('Delete what you wrote?')) return;
     src.value = ''; store.set(''); render(); src.focus();
   });
 

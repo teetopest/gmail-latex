@@ -144,9 +144,10 @@
     const mark = over && !under ? opChar(over) : '';
     const b = layout(baseNode, ctx);
     const isBar = /^[\u203e\u00af\u02c9\u2015_]$/.test(mark);
-    // One letter: the accent is a combining character, so it stays attached to the letter.
+    // One Latin letter: the accent is a combining character, so it stays attached to the letter.
+    // Fonts often misplace it on Greek and other letters, so those get it drawn above, below.
     // Bars are drawn as a border instead, since many fonts draw a combining bar faintly.
-    if (!isBar && mark !== '\u20d7' && COMBINING[mark] && [...text(baseNode)].length === 1) {
+    if (!isBar && mark !== '\u20d7' && COMBINING[mark] && /^[A-Za-z]$/.test(text(baseNode))) {
       const at = b.html.search(/(<\/|$)/);
       return box(b.html.slice(0, at) + COMBINING[mark] + b.html.slice(at), 1.2);
     }
@@ -315,10 +316,12 @@
     return { ok: true, html };
   }
 
-  function build(source) {
+  // options.math replaces the math layout, for email services that need a different one.
+  function build(source, options = {}) {
+    const draw = options.math || renderMath;
     const errors = [];
     const math = (tex, display) => {
-      const r = renderMath(tex.trim(), display);
+      const r = draw(tex.trim(), display);
       if (!r.ok) errors.push(r.error);
       return r.html;
     };
@@ -361,5 +364,5 @@
     return { html: md.parse(source), errors };
   }
 
-  root.GmailLatex = { build, renderMath };
+  root.GmailLatex = { build, renderMath, mapVariant, esc };
 })(globalThis);

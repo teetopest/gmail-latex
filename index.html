@@ -8,6 +8,7 @@
 <meta property="og:title" content="PostTeX: write LaTeX math and paste it into any email">
 <meta property="og:description" content="Write LaTeX, see it rendered as you type, then copy it into your email as real text.">
 <meta property="og:type" content="website">
+<meta name="author" content="Toheeb Ibrahim">
 <meta name="theme-color" content="#f5f5f7">
 <link rel="icon" type="image/png" sizes="32x32" href="extension/icons/icon32.png">
 <link rel="icon" type="image/svg+xml" href="store/icon.svg">
@@ -26,19 +27,22 @@
 <main>
   <header class="hero">
     <img src="store/icon.svg" alt="" width="84" height="84">
-    <h1>Math that belongs in&nbsp;your&nbsp;email.</h1>
-    <p>Type LaTeX, watch it take shape, and paste it into your message. It arrives as real text, with nothing for anyone to install.</p>
+    <h1>Send the equation, not&nbsp;a&nbsp;photo&nbsp;of&nbsp;it.</h1>
+    <p>Write it in LaTeX, see it come out right, and paste it into your email. The other person just reads it.</p>
   </header>
+
+  <div class="try" id="try"><span>Not sure what to write? Try</span></div>
 
   <section class="desk" id="write" aria-label="Editor">
     <div class="pane">
       <div class="label"><label for="src">Your message</label>
-        <span><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="clear">Clear</button></span></div>
+        <span><button type="button" class="quiet" id="clear">Clear</button></span></div>
       <textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
       <div class="keys" id="keys" role="group" aria-label="Insert LaTeX"></div>
     </div>
     <div class="pane sheet">
-      <div class="label"><span>What they'll see</span></div>
+      <div class="label"><span>What they'll see</span>
+        <span class="pick" role="radiogroup" aria-label="Where will you paste it?"><label><input type="radio" name="to" value="any" checked><span>Gmail</span></label><label><input type="radio" name="to" value="outlook"><span>Outlook</span></label></span></div>
       <div id="view" aria-label="Preview"></div>
     </div>
     <div class="send">
@@ -48,43 +52,44 @@
   </section>
 
   <section class="how" id="how">
-    <h2>Three steps. That's it.</h2>
+    <h2>Here's how it goes.</h2>
     <ol>
-      <li><h3>Write</h3><p>Put math between <code>$</code> signs, or between <code>$$</code> to give it its own line.</p></li>
-      <li><h3>Copy</h3><p>Press <b>Copy for email</b> when the preview looks right.</p></li>
-      <li><h3>Paste</h3><p>Use the normal paste command, not “paste as plain text”.</p></li>
+      <li><h3>Write your email</h3><p>Put math between <code>$</code> signs. Use <code>$$</code> when it deserves its own line.</p></li>
+      <li><h3>Give it a look</h3><p>If the preview says what you mean, press <b>Copy for email</b>.</p></li>
+      <li><h3>Paste and send</h3><p>Just paste as usual, not “paste as plain text”.</p></li>
     </ol>
-    <p class="fine">In Gmail, turn off <b>Plain text mode</b> in the ⋮ menu first. Some email apps remove formatting when you paste, so look before you send. <a href="https://github.com/teetopest/gmail-latex/issues">Tell me if yours does.</a></p>
+    <p class="fine">Using Gmail? Check that <b>Plain text mode</b> is off in the ⋮ menu. Using Outlook? Choose <b>Outlook</b> above the preview, and set Outlook to <b>Keep source formatting</b> when you paste (Settings, Mail, Compose and reply). Without it the math is plainer but still correct. Other email apps may tidy away formatting when you paste, so have a quick look before you send. <a href="https://github.com/teetopest/gmail-latex/issues">Tell me if yours does.</a></p>
   </section>
 
   <section class="tiles" aria-label="Features">
     <article class="tile wide">
-      <h2>Light or dark, it reads right.</h2>
-      <p>Equations are text, so email apps can recolor them for dark mode like any other words.</p>
+      <h2>Easy on the eyes, day or night.</h2>
+      <p>If they read email in dark mode, their app can recolor your equations along with your words.</p>
       <div class="modes" aria-hidden="true"><div class="lit" data-math="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}"></div><div class="dim" data-math="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}"></div></div>
     </article>
     <article class="tile">
-      <h2>Sharp at any size.</h2>
-      <p>There's no picture to blur when someone zooms in.</p>
+      <h2>Go on, zoom in.</h2>
+      <p>It's text, not a picture, so tiny exponents don't turn to fuzz on a phone.</p>
       <div class="zoom" aria-hidden="true"><span data-math="y^n"></span><span data-math="y^n"></span><span data-math="y^n"></span></div>
     </article>
     <article class="tile green" id="privacy">
-      <h2>Your message stays with you.</h2>
-      <p>It never leaves your device. There's no account, no ads and no tracking. Your draft is saved in this browser, and <b>Clear</b> deletes it.</p>
+      <h2>What you write is your business.</h2>
+      <p>Nothing you type here leaves your device. No account, no ads, no tracking. Your draft waits in this browser in case you get interrupted, and <b>Clear</b> deletes it.</p>
       <p><a href="https://github.com/teetopest/gmail-latex/blob/main/PRIVACY.md">Privacy policy</a><a href="https://github.com/teetopest/gmail-latex">See the code</a></p>
     </article>
     <article class="tile wide shot">
-      <h2>Use Gmail in Chrome? Skip the copying.</h2>
-      <p>The free extension puts this editor right inside Gmail's compose window.</p>
+      <h2>Already in Gmail? Stay there.</h2>
+      <p>The free Chrome extension opens this same editor right where you write your emails. No copying, no pasting.</p>
       <p><a class="pill" href="https://chromewebstore.google.com/detail/posttex-latex-math-for-gm/nieknejfpjmlbpbnklceekiiebcclnfe">Get PostTeX for Gmail</a></p>
       <img src="store/screenshot-1-editor.png" alt="The PostTeX editor open over an email draft, with LaTeX on the left and the finished message on the right" width="1280" height="800">
     </article>
   </section>
+
 </main>
 
 <footer>
   <div>
-    <p>PostTeX (sometimes misspelled PosteX or PosTeX) is made by Toheeb Ibrahim. Free and open source. Web version 1.2.</p>
+    <p class="made">© 2026 PostTeX. Made by Toheeb Ibrahim.</p>
     <p>Independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.</p>
   </div>
 </footer>
@@ -92,6 +97,7 @@
 <script src="extension/vendor/katex.min.js"></script>
 <script src="extension/vendor/marked.min.js"></script>
 <script src="extension/render.js"></script>
+<script src="web/outlook.js"></script>
 <script src="web/app.js"></script>
 </body>
 </html>

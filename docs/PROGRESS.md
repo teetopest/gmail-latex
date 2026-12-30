@@ -211,3 +211,21 @@ Checked Google's Workspace add-on docs.
 
 - Redesigned at the user's request in the style of Apple's product pages: system font (San Francisco on Apple devices), large centered headlines, white space, rounded tiles, translucent menu bar, light and dark. PostTeX's own icon and colors are kept.
 - Editor, copying and math engine unchanged from 1.1.
+
+### PostTeX Web 1.3: a warmer voice (2026-12-29)
+
+- Rewrote the page in plainer, friendlier words, and added three example emails to start from. The footer credits Toheeb Ibrahim, 2026.
+- Fixed in the shared math engine: accents on Greek letters, such as `\hat{\beta}`, drifted to the side. The published extension 1.0.0 still has this and needs an update.
+
+### PostTeX Web 1.4: Outlook (2026-12-29)
+
+- User test: pasting into Outlook on the web broke the layout. Cause, reproduced with Microsoft's published editor (roosterjs 9.64): the default paste keeps only bold, italics, underline and tables. It drops font sizes, raised text and side-by-side boxes.
+- Added an Outlook choice (`web/outlook.js`): scripts are Unicode characters, stacked math is small tables. `tests/test_outlook.py` pastes it into Microsoft's editor in both paste modes.
+- Limits: roots are written as √(x + 1), inline fractions as (a + b)/2, and scripts with no Unicode form as e^(−x²). Large symbols stay small.
+- Not yet confirmed in the user's Outlook. Not tested: Outlook apps for Windows, Mac and phones.
+
+### PostTeX Web 1.5: better lettering in Outlook (2026-12-29)
+
+- User test of 1.4 in Outlook on the web: correct after pasting, but plain, because merging dropped the fonts and sizes.
+- The Outlook layout now includes Times lettering and large symbols. They appear when Outlook is set to "Keep source formatting"; otherwise they are dropped and the math still reads correctly. Tested in both paste modes in Microsoft's editor.
+- 1.5 confirmed by the user in Outlook on the web with "Keep source formatting": Times lettering and large integral signs survive pasting. Integral limits then moved further apart.
