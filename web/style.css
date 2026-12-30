@@ -1,0 +1,48 @@
+:root { --page:#eaf2ef; --sheet:#fff; --ink:#14302d; --soft:#50716c; --line:#c9dcd6; --deep:#0c4a44; --link:#0b6b60; --seal:#b52d42; --seal-dark:#96213a; --write:#f7faf9; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --page:#0d1c1a; --sheet:#142624; --ink:#e4efec; --soft:#9dbab4; --line:#2b4541; --deep:#0c4a44; --link:#6fd0bf; --seal:#c23a50; --seal-dark:#a92c42; --write:#10211f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.top { background: var(--deep); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 600 22px/1 ui-serif, Georgia, "Times New Roman", serif; }
+.get { color: #fff; font-weight: 600; font-size: 15px; }
+.top :focus-visible { outline-color: #fff; }
+main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 32px); }
+.intro { padding: clamp(24px, 5vw, 48px) 4px clamp(18px, 3vw, 28px); max-width: 720px; }
+h1 { font: 600 clamp(30px, 5vw, 46px)/1.1 ui-serif, Georgia, "Times New Roman", serif; margin: 0 0 12px; text-wrap: balance; }
+.intro p { margin: 0; color: var(--soft); font-size: 18px; }
+.desk { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); overflow: clip; }
+.pane { display: flex; flex-direction: column; min-width: 0; }
+.pane + .pane { border-left: 1px solid var(--line); }
+.label { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 8px 0 18px; font-weight: 600; font-size: 14px; }
+.quiet { background: none; border: 0; color: var(--link); font: 600 14px system-ui, sans-serif; padding: 10px; border-radius: 8px; cursor: pointer; }
+textarea { flex: 1; width: 100%; min-height: 380px; border: 0; border-top: 1px solid var(--line); padding: 18px; resize: none; outline: 0; color: var(--ink); background: var(--write); font: 16px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+textarea:focus { box-shadow: inset 0 0 0 2px var(--link); }
+.keys { display: flex; gap: 4px; padding: 6px; overflow-x: auto; border-top: 1px solid var(--line); }
+.keys button { flex: 0 0 auto; min-width: 42px; height: 42px; border: 0; border-radius: 8px; background: var(--page); color: var(--ink); font: 17px/1 "Times New Roman", serif; cursor: pointer; }
+/* Same type as a normal email, so the preview is honest. */
+#view { flex: 1; border-top: 1px solid var(--line); padding: 18px; overflow: auto; font: 16px/1.5 Arial, Helvetica, sans-serif; min-height: 140px; overflow-wrap: break-word; }
+#view .hint { color: var(--soft); }
+.send { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--line); background: var(--sheet); position: sticky; bottom: 0; }
+#status { margin: 0; color: var(--soft); font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+#status.bad { color: var(--seal); font-weight: 600; }
+@media (prefers-color-scheme: dark) { #status.bad { color: #ff9aa9; } }
+#copy { flex: 0 0 auto; background: var(--seal); color: #fff; border: 0; border-radius: 999px; font: 600 17px system-ui, sans-serif; padding: 14px 26px; cursor: pointer; }
+#copy:hover { background: var(--seal-dark); }
+#copy:disabled { opacity: .45; cursor: default; }
+.notes { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 20px 44px; padding: 44px 4px 28px; }
+h2 { font: 600 22px/1.25 ui-serif, Georgia, "Times New Roman", serif; margin: 0 0 8px; }
+.notes p, .notes ol { margin: 0 0 12px; }
+.notes ol { padding-left: 22px; }
+code { font: 0.92em ui-monospace, Menlo, Consolas, monospace; }
+footer { max-width: 1160px; margin: 0 auto; padding: 20px clamp(16px, 3vw, 36px) 36px; color: var(--soft); font-size: 14px; }
+footer p { margin: 0 0 4px; }
+@media (max-width: 800px) {
+  .desk { grid-template-columns: minmax(0,1fr); }
+  .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+  textarea { min-height: 210px; }
+  .notes { grid-template-columns: 1fr; padding-top: 32px; }
+  .send { padding: 10px 12px; }
+  #status { font-size: 14px; line-height: 1.35; }
+}

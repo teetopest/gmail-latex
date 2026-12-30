@@ -1,0 +1,104 @@
+// PostTeX Web: the extension's renderer on a page, with a copy button instead of Gmail.
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const src = $('src'), view = $('view'), status = $('status'), copy = $('copy');
+  const KEY = 'posttex-draft';
+  const EXAMPLE = 'Hi Ada,\n\nThe Bernoulli equation is\n\n$$\\frac{dy}{dx} + p(x)\\,y = q(x)\\,y^n$$\n\n' +
+    'where $n \\neq 0, 1$. Setting $v = y^{1-n}$ makes it linear.\n\nSee you on Monday!';
+  const READY = 'Copy it, then paste into your email.';
+  let html = '';
+
+  // Storage can be missing or blocked, for example in private windows.
+  const store = {
+    get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set(v) { try { v === null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, v); } catch (e) { /* not saved */ } },
+  };
+
+  function say(text, bad) { status.textContent = text; status.classList.toggle('bad', !!bad); }
+
+  function render() {
+    const text = src.value;
+    const r = GmailLatex.build(text);
+    html = r.html;
+    if (text.trim()) view.innerHTML = html;
+    else view.innerHTML = '<span class="hint">Your message will appear here.</span>';
+    copy.disabled = !text.trim() || r.errors.length > 0;
+    say(r.errors.length ? r.errors[0] : text.trim() ? READY : '', r.errors.length > 0);
+  }
+
+  // A copy event puts our exact HTML on the clipboard. The newer clipboard.write() rewrites
+  // it in some browsers, so it is only the fallback.
+  function copyByEvent(rich, plain) {
+    let done = false;
+    const on = (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.clipboardData.setData('text/html', rich);
+      e.clipboardData.setData('text/plain', plain);
+      done = true;
+    };
+    const sel = getSelection();
+    const saved = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    const range = document.createRange();         // Safari copies only when something is selected
+    range.selectNodeContents(view);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.addEventListener('copy', on, true);
+    try { document.execCommand('copy'); } catch (e) { /* fall through */ }
+    document.removeEventListener('copy', on, true);
+    sel.removeAllRanges();
+    if (saved) sel.addRange(saved);
+    return done;
+  }
+
+  copy.addEventListener('click', async () => {
+    const rich = `<div>${html}</div>`;
+    let ok = copyByEvent(rich, src.value);
+    if (!ok && navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([rich], { type: 'text/html' }),
+          'text/plain': new Blob([src.value], { type: 'text/plain' }),
+        })]);
+        ok = true;
+      } catch (e) { ok = false; }
+    }
+    if (ok) say('Copied. Now paste it into your email.');
+    else say('Your browser blocked copying. Select the preview and copy it yourself.', true);
+  });
+
+  src.addEventListener('input', () => { store.set(src.value); render(); });
+  $('example').addEventListener('click', () => {
+    if (src.value.trim() && src.value !== EXAMPLE && !confirm('Replace your message with the example?')) return;
+    src.value = EXAMPLE; store.set(null); render();
+  });
+  $('clear').addEventListener('click', () => {
+    if (src.value.trim() && src.value !== EXAMPLE && !confirm('Delete your message?')) return;
+    src.value = ''; store.set(''); render(); src.focus();
+  });
+
+  // Characters that are hard to reach on a phone keyboard. "|" marks where the cursor lands.
+  const KEYS = [['$', '$|$', 'Inline math'], ['$$', '\n$$|$$\n', 'Math on its own line'], ['\\', '\\|', 'Backslash'], ['xⁿ', '^{|}', 'Superscript'],
+    ['xₙ', '_{|}', 'Subscript'], ['a/b', '\\frac{|}{}', 'Fraction'], ['√', '\\sqrt{|}', 'Square root'], ['∫', '\\int_{|}^{} ', 'Integral'],
+    ['∑', '\\sum_{|}^{} ', 'Sum'], ['{ }', '{|}', 'Braces'], ['≤', '\\le |', 'Less than or equal'], ['α', '\\alpha |', 'Alpha'], ['π', '\\pi |', 'Pi']];
+  for (const [face, snippet, name] of KEYS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = face; b.title = name; b.setAttribute('aria-label', name);
+    b.addEventListener('mousedown', (e) => e.preventDefault());   // keep the phone keyboard open
+    b.addEventListener('click', () => {
+      const [before, after] = snippet.split('|');
+      const picked = src.value.slice(src.selectionStart, src.selectionEnd);
+      const at = src.selectionStart + before.length + picked.length;
+      src.focus();
+      src.setRangeText(before + picked + after, src.selectionStart, src.selectionEnd, 'end');
+      src.setSelectionRange(at, at);
+      src.dispatchEvent(new Event('input'));
+    });
+    $('keys').appendChild(b);
+  }
+
+  const saved = store.get();
+  src.value = saved === null ? EXAMPLE : saved;
+  render();
+})();

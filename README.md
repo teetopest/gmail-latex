@@ -39,9 +39,9 @@ The draft was probably in plain text mode. In the compose window, open the **⋮
 
 KaTeX parses the LaTeX. `extension/render.js` then lays it out using only inline styles that [Gmail supports](https://developers.google.com/workspace/gmail/design/css). KaTeX's own HTML is not used because it depends on `position`, which is not on that list. The extension asks for no permissions beyond running on mail.google.com, and makes no network requests of its own.
 
-`web/index.html` is an earlier standalone prototype.
+**PostTeX Web** (`index.html` and `web/`) is a page version for other browsers and email services: write, copy, paste. It uses the same `extension/render.js`, so there is one math engine to maintain.
 
-Test: `python3 tests/test_extension.py` (needs Playwright with Chromium).
+Tests: `python3 tests/test_extension.py` and `python3 tests/test_web.py` (need Playwright with Chromium).
 
 ## License
 

@@ -181,3 +181,16 @@ Checked Google's Workspace add-on docs.
 - Next: announce it, collect feedback from first users.
 
 - Credit name set to Toheeb Ibrahim, matching the store. The LICENSE file inside the published 1.0.0 package still has the old order and will be corrected in the next version.
+
+## 2026-12-29: PostTeX Web
+
+- Plan for more browsers and email services: one codebase. PostTeX Web first, then Edge and Firefox, then Outlook on the web. New sites will use optional permissions, so existing Gmail users are not interrupted.
+- Built PostTeX Web (`index.html`, `web/`): live preview, "Copy for email", symbol buttons for phones, saved draft, light and dark. It shares `extension/render.js` with the extension. It replaces the old prototype.
+- Tested in Chromium, with a real copy and paste into a plain editable box.
+- Not tested: Firefox, Safari, phones, and pasting into real Gmail, Outlook, Yahoo or Proton.
+
+### Next steps
+
+- [ ] Turn on GitHub Pages
+- [ ] Paste tests in real email services and on a phone
+- [ ] Add the page's address for search engines once it is final

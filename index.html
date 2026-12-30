@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostTeX: write LaTeX math and paste it into any email</title>
+<meta name="description" content="Write LaTeX, see it rendered as you type, then copy it into your email as real text. Free, no sign-up. Also a Chrome extension for Gmail.">
+<meta property="og:title" content="PostTeX: write LaTeX math and paste it into any email">
+<meta property="og:description" content="Write LaTeX, see it rendered as you type, then copy it into your email as real text.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c4a44">
+<link rel="icon" type="image/png" sizes="32x32" href="extension/icons/icon32.png">
+<link rel="icon" type="image/svg+xml" href="store/icon.svg">
+<link rel="apple-touch-icon" href="extension/icons/icon128.png">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="store/icon.svg" alt="" width="40" height="40">PostTeX</a>
+  <a class="get" href="https://chromewebstore.google.com/detail/posttex-latex-math-for-gm/nieknejfpjmlbpbnklceekiiebcclnfe">Get it for Gmail</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Write math. Paste it into your email.</h1>
+    <p>Type LaTeX and see it finished as you go. It's sent as real text, so the person reading it installs nothing.</p>
+  </section>
+
+  <section class="desk" aria-label="Editor">
+    <div class="pane">
+      <div class="label"><label for="src">Your message</label>
+        <span><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="clear">Clear</button></span></div>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
+      <div class="keys" id="keys" role="group" aria-label="Insert LaTeX"></div>
+    </div>
+    <div class="pane">
+      <div class="label"><span>What they'll see</span></div>
+      <div id="view" aria-label="Preview"></div>
+    </div>
+    <div class="send">
+      <p id="status" role="status"></p>
+      <button type="button" id="copy">Copy for email</button>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2>How to use it</h2>
+      <ol>
+        <li>Write your message. Put math between <code>$</code> signs, or between <code>$$</code> to give it its own line.</li>
+        <li>Press <b>Copy for email</b>.</li>
+        <li>Paste into your email with the normal paste command, not “paste as plain text”.</li>
+      </ol>
+      <p>In Gmail, turn off <b>Plain text mode</b> in the ⋮ menu first. Look over the email before you send it: some email apps remove formatting when you paste. <a href="https://github.com/teetopest/gmail-latex/issues">Tell me if yours does.</a></p>
+    </div>
+    <div>
+      <h2>Use Gmail in Chrome?</h2>
+      <p>The free PostTeX extension puts this editor inside Gmail's compose window, so there's nothing to copy or paste.</p>
+      <p><a href="https://chromewebstore.google.com/detail/posttex-latex-math-for-gm/nieknejfpjmlbpbnklceekiiebcclnfe">Get PostTeX from the Chrome Web Store</a></p>
+    </div>
+    <div>
+      <h2>Is it private?</h2>
+      <p>Your message never leaves your device. This page has no account, ads or tracking. Your draft is saved in this browser so you don't lose it, and <b>Clear</b> deletes it.</p>
+      <p>The code is <a href="https://github.com/teetopest/gmail-latex">public on GitHub</a>. Read the <a href="https://github.com/teetopest/gmail-latex/blob/main/PRIVACY.md">privacy policy</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>PostTeX (sometimes misspelled PosteX or PosTeX) is made by Toheeb Ibrahim. Free and open source.</p>
+  <p>Independent project, not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.</p>
+</footer>
+
+<script src="extension/vendor/katex.min.js"></script>
+<script src="extension/vendor/marked.min.js"></script>
+<script src="extension/render.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>
