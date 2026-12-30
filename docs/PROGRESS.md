@@ -200,3 +200,6 @@ Checked Google's Workspace add-on docs.
 - User report: text pasted into Gmail was invisible until highlighted.
 - Reproduced: in dark mode, selecting the preview and copying it by hand carried the page's light text color. The copy button was not affected in Chromium.
 - Fixed: copying by hand now gives the same clean HTML as the button, and the preview is always dark text on white. Not yet confirmed in Gmail.
+
+- Second report the same evening: the sent text was pure white, a color the preview never uses. The earlier fix did not address this. Likely cause, not confirmed: the copied HTML set no text color, and a browser in dark mode filled in white.
+- Web version 1.1: every copied block now states black text. Tested by forcing white wherever a color is missing. Not yet confirmed in the user's browser or Gmail.

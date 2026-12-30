@@ -27,6 +27,17 @@
     say(r.errors.length ? r.errors[0] : text.trim() ? READY : '', r.errors.length > 0);
   }
 
+  // Say outright that the text is black. If it is left unset, a browser in dark mode may fill in
+  // white, which vanishes on a white page. Email apps with a dark mode lighten black themselves.
+  // Each block gets it too, because some editors throw the outer element away.
+  function forEmail(inner) {
+    const box = document.createElement('div');
+    box.innerHTML = inner;
+    for (const n of box.children) if (!n.style.color) n.style.color = '#000000';
+    box.style.color = '#000000';
+    return box.outerHTML;
+  }
+
   // A copy event puts our exact HTML on the clipboard. The newer clipboard.write() rewrites
   // it in some browsers, so it is only the fallback.
   function copyByEvent(rich, plain) {
@@ -76,12 +87,12 @@
       plain = sel.toString();
     }
     e.preventDefault();
-    e.clipboardData.setData('text/html', `<div>${rich}</div>`);
+    e.clipboardData.setData('text/html', forEmail(rich));
     e.clipboardData.setData('text/plain', plain);
   });
 
   copy.addEventListener('click', async () => {
-    const rich = `<div>${html}</div>`;
+    const rich = forEmail(html);
     let ok = copyByEvent(rich, src.value);
     if (!ok && navigator.clipboard && window.ClipboardItem) {
       try {
